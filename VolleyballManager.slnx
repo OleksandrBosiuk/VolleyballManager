@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="VolleyballManager.Core/VolleyballManager.Core.csproj" />
+  <Project Path="VolleyballManager.Wpf/VolleyballManager.Wpf.csproj" />
+</Solution>
