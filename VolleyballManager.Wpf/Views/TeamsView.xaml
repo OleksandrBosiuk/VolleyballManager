@@ -1,0 +1,103 @@
+<UserControl x:Class="VolleyballManager.Wpf.Views.TeamsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="320"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: create a team and the team list -->
+        <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,14,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="New team" Style="{StaticResource Header}"/>
+                    <TextBlock Text="NAME" Style="{StaticResource Label}" Margin="0,0,0,3"/>
+                    <DockPanel Margin="0,0,0,4">
+                        <Button DockPanel.Dock="Right" Content="Create" Command="{Binding AddTeamCommand}"
+                                Style="{StaticResource PrimaryButton}" Margin="8,0,0,0"/>
+                        <TextBox Text="{Binding NewTeamName, UpdateSourceTrigger=PropertyChanged}"/>
+                    </DockPanel>
+
+                    <Border Style="{StaticResource ErrorBox}">
+                        <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap"/>
+                    </Border>
+                    <Border Style="{StaticResource SuccessBox}">
+                        <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap"/>
+                    </Border>
+
+                    <TextBlock Text="Teams" Style="{StaticResource Header}" Margin="0,18,0,8"/>
+                </StackPanel>
+
+                <Button DockPanel.Dock="Bottom" Content="Delete selected team" Command="{Binding DeleteTeamCommand}"
+                        Style="{StaticResource DangerButton}" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+
+                <DataGrid ItemsSource="{Binding Teams}" SelectedItem="{Binding SelectedTeam}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="NAME" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn Header="PLAYERS" Binding="{Binding PlayerCount}" Width="70"/>
+                        <DataGridTextColumn Header="WOMEN" Binding="{Binding WomenCount}" Width="65"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+
+        <!-- Right: roster of the selected team -->
+        <Border Grid.Column="1" Style="{StaticResource Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="270"/>
+                </Grid.ColumnDefinitions>
+
+                <DockPanel Grid.Column="0" Margin="0,0,16,0">
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Header}" Margin="0,0,0,4">
+                        <Run Text="Roster"/>
+                        <Run Text="{Binding SelectedTeam.Name, Mode=OneWay}" Foreground="{StaticResource PrimaryBrush}"/>
+                    </TextBlock>
+                    <TextBlock DockPanel.Dock="Top" Text="{Binding TeamInfo}" Style="{StaticResource Hint}"/>
+                    <Button DockPanel.Dock="Bottom" HorizontalAlignment="Left" Margin="0,10,0,0"
+                            Content="Remove from team" Command="{Binding RemoveFromTeamCommand}"
+                            Style="{StaticResource DangerButton}"/>
+
+                    <DataGrid ItemsSource="{Binding Members}" SelectedItem="{Binding SelectedMember}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="NO." Binding="{Binding JerseyNumber}" Width="50"/>
+                            <DataGridTextColumn Header="NAME" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="GENDER" Binding="{Binding Gender, Converter={StaticResource EnumText}}" Width="85"/>
+                            <DataGridTemplateColumn Header="STATUS" Width="105">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource StatusBadge}">
+                                            <TextBlock Text="{Binding Status, Converter={StaticResource EnumText}}"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+
+                <!-- Add a player to the selected team -->
+                <Border Grid.Column="1" Background="#F8FAFC" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                        CornerRadius="8" Padding="14" VerticalAlignment="Top">
+                    <StackPanel IsEnabled="{Binding HasSelectedTeam}">
+                        <TextBlock Text="Add a player" Style="{StaticResource SubHeader}"/>
+                        <TextBlock Text="The list shows players who do not have a team yet." Style="{StaticResource Hint}"/>
+
+                        <TextBlock Text="PLAYER" Style="{StaticResource Label}"/>
+                        <ComboBox ItemsSource="{Binding FreePlayers}" SelectedItem="{Binding SelectedFreePlayer}"
+                                  DisplayMemberPath="Name"/>
+
+                        <TextBlock Text="JERSEY NUMBER (1–99)" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding JerseyNumber, UpdateSourceTrigger=PropertyChanged}" Width="80"
+                                 HorizontalAlignment="Left" Margin="0,0,0,14"/>
+
+                        <Button Content="Add to team" Command="{Binding AddToTeamCommand}"
+                                Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

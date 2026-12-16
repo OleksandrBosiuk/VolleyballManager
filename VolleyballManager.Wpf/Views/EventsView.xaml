@@ -1,0 +1,186 @@
+<UserControl x:Class="VolleyballManager.Wpf.Views.EventsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ================= Left: new event ================= -->
+        <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,14,0" VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock Text="New event" Style="{StaticResource Header}"/>
+
+                <TextBlock Text="TYPE" Style="{StaticResource Label}"/>
+                <ComboBox ItemsSource="{Binding EventTypes}" SelectedItem="{Binding NewType}"
+                          ItemTemplate="{StaticResource EnumItem}"/>
+
+                <TextBlock Text="TITLE" Style="{StaticResource Label}"/>
+                <TextBox Text="{Binding NewTitle, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="80"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="DATE" Style="{StaticResource Label}"/>
+                        <DatePicker SelectedDate="{Binding NewDate}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="TIME" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding NewTime, UpdateSourceTrigger=PropertyChanged}" ToolTip="HH:mm, for example 18:30"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="LOCATION" Style="{StaticResource Label}"/>
+                <TextBox Text="{Binding NewLocation, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <TextBlock Text="{Binding MinMaxLabel}" Style="{StaticResource Label}"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBox Text="{Binding NewMin, UpdateSourceTrigger=PropertyChanged}" Width="60"/>
+                    <TextBlock Text="/" VerticalAlignment="Center" Margin="8,0" Foreground="{StaticResource MutedBrush}"/>
+                    <TextBox Text="{Binding NewMax, UpdateSourceTrigger=PropertyChanged}" Width="60"/>
+                </StackPanel>
+
+                <Button Content="Create event" Command="{Binding AddEventCommand}"
+                        Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,16,0,0"/>
+
+                <TextBlock Style="{StaticResource Hint}" Margin="0,12,0,0" FontSize="12"
+                           Text="Add players to a training (when it is full, they go on the waitlist). Teams can be registered for a tournament until 24 hours before it starts."/>
+
+                <Border Style="{StaticResource ErrorBox}">
+                    <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap"/>
+                </Border>
+                <Border Style="{StaticResource SuccessBox}">
+                    <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap"/>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- ================= Right: list and details ================= -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="230"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Event list -->
+            <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,14">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <Button DockPanel.Dock="Right" Content="Delete selected" Command="{Binding DeleteEventCommand}"
+                                Style="{StaticResource DangerButton}" Margin="0"/>
+                        <TextBlock Text="Events" Style="{StaticResource Header}" Margin="0" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <DataGrid ItemsSource="{Binding Events}" SelectedItem="{Binding SelectedEvent}">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="TYPE" Width="110">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource TypeBadge}">
+                                            <TextBlock Text="{Binding Type, Converter={StaticResource EnumText}}"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="TITLE" Binding="{Binding Title}" Width="*"/>
+                            <DataGridTextColumn Header="DATE AND TIME" Binding="{Binding StartsAt, StringFormat='dd.MM.yyyy HH:mm'}" Width="130"/>
+                            <DataGridTextColumn Header="LOCATION" Binding="{Binding Location}" Width="170"/>
+                            <DataGridTextColumn Header="PARTICIPANTS" Binding="{Binding ParticipantsText}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <!-- Details of the selected event -->
+            <Border Grid.Row="1" Style="{StaticResource Card}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="{Binding DetailsTitle}" Style="{StaticResource Header}" TextWrapping="Wrap"/>
+
+                    <Grid>
+                        <!-- ===== Training: the admin adds players ===== -->
+                        <Grid Visibility="{Binding IsTrainingSelected, Converter={StaticResource BoolToVis}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="270"/>
+                            </Grid.ColumnDefinitions>
+
+                            <DockPanel Grid.Column="0" Margin="0,0,16,0">
+                                <TextBlock DockPanel.Dock="Top" Text="{Binding TrainingSummary}" Style="{StaticResource Hint}"/>
+                                <Button DockPanel.Dock="Bottom" HorizontalAlignment="Left" Margin="0,10,0,0"
+                                        Content="Remove from training" Command="{Binding RemoveFromTrainingCommand}"
+                                        Style="{StaticResource DangerButton}"/>
+                                <DataGrid ItemsSource="{Binding Attendances}" SelectedItem="{Binding SelectedAttendance}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="PLAYER" Binding="{Binding PlayerName}" Width="*"/>
+                                        <DataGridTemplateColumn Header="STATUS" Width="120">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Border Style="{StaticResource StateBadge}">
+                                                        <TextBlock Text="{Binding State, Converter={StaticResource EnumText}}"/>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTextColumn Header="ADDED" Binding="{Binding AddedAt, StringFormat='dd.MM HH:mm'}" Width="100"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </DockPanel>
+
+                            <Border Grid.Column="1" Background="#F8FAFC" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                                    CornerRadius="8" Padding="14" VerticalAlignment="Top">
+                                <StackPanel>
+                                    <TextBlock Text="Add a player" Style="{StaticResource SubHeader}"/>
+                                    <TextBlock Text="The list shows healthy players who are not on this training yet."
+                                               Style="{StaticResource Hint}"/>
+                                    <ComboBox ItemsSource="{Binding AvailablePlayers}" SelectedItem="{Binding SelectedAvailablePlayer}"
+                                              DisplayMemberPath="Name" Margin="0,0,0,12"/>
+                                    <Button Content="Add to training" Command="{Binding AddToTrainingCommand}"
+                                            Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- ===== Tournament: the admin registers teams ===== -->
+                        <Grid Visibility="{Binding IsTournamentSelected, Converter={StaticResource BoolToVis}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="270"/>
+                            </Grid.ColumnDefinitions>
+
+                            <DockPanel Grid.Column="0" Margin="0,0,16,0">
+                                <TextBlock DockPanel.Dock="Top" Text="{Binding TournamentSummary}" Style="{StaticResource Hint}"/>
+                                <Button DockPanel.Dock="Bottom" HorizontalAlignment="Left" Margin="0,10,0,0"
+                                        Content="Remove team" Command="{Binding UnregisterTeamCommand}"
+                                        Style="{StaticResource DangerButton}"/>
+                                <DataGrid ItemsSource="{Binding Registrations}" SelectedItem="{Binding SelectedRegistration}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="TEAM" Binding="{Binding TeamName}" Width="*"/>
+                                        <DataGridTextColumn Header="PLAYERS" Binding="{Binding PlayerCount}" Width="80"/>
+                                        <DataGridTextColumn Header="WOMEN" Binding="{Binding WomenCount}" Width="80"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </DockPanel>
+
+                            <Border Grid.Column="1" Background="#F8FAFC" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                                    CornerRadius="8" Padding="14" VerticalAlignment="Top">
+                                <StackPanel>
+                                    <TextBlock Text="Register a team" Style="{StaticResource SubHeader}"/>
+                                    <TextBlock Text="A team needs at least 6 healthy players, including 2 women."
+                                               Style="{StaticResource Hint}"/>
+                                    <ComboBox ItemsSource="{Binding AvailableTeams}" SelectedItem="{Binding SelectedAvailableTeam}"
+                                              DisplayMemberPath="Name" Margin="0,0,0,12"/>
+                                    <Button Content="Register" Command="{Binding RegisterTeamCommand}"
+                                            Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
