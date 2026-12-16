@@ -1,14 +1,11 @@
-﻿using System.Windows;
-using VolleyballManager.Wpf.ViewModels;
+using System.Windows;
 
-namespace VolleyballManager.Wpf
+namespace VolleyballManager.Wpf;
+
+public partial class MainWindow : Window
 {
-    public partial class MainWindow : Window
+    public MainWindow()
     {
-        public MainWindow()
-        {
-            InitializeComponent();
-            DataContext = new MainViewModel();
-        }
+        InitializeComponent();
     }
 }
