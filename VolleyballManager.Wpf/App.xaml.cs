@@ -21,7 +21,7 @@ public partial class App : Application
 
         try
         {
-            var service = new InMemoryVolleyballService();
+            var service = new SqliteVolleyballService(AppDbContext.DefaultDbPath);
             service.Initialize();
 
             var window = new MainWindow
@@ -32,7 +32,7 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Could not start the application:\n" + ex.Message, "Error",
+            MessageBox.Show("Could not open the database:\n" + ex.Message, "Error",
                 MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown();
         }
