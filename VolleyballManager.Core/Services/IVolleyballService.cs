@@ -31,7 +31,7 @@ public interface IVolleyballService
 
     // Events
     List<EventRow> GetEvents();
-    RuleResult AddEvent(EventType type, string title, DateTime startsAt, string location, int min, int max);
+    RuleResult AddEvent(EventType type, string title, DateTime startsAt, int durationMinutes, string location, int min, int max);
     RuleResult DeleteEvent(int eventId);
 
     // Trainings

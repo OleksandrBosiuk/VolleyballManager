@@ -5,9 +5,15 @@ namespace VolleyballManager.Wpf.ViewModels;
 /// <summary>Button command: calls the given method when clicked.</summary>
 public class RelayCommand : ICommand
 {
-    private readonly Action _execute;
+    private readonly Action<object?> _execute;
 
     public RelayCommand(Action execute)
+    {
+        _execute = _ => execute();
+    }
+
+    /// <summary>A command that gets the button's CommandParameter (for example the clicked calendar block).</summary>
+    public RelayCommand(Action<object?> execute)
     {
         _execute = execute;
     }
@@ -21,5 +27,5 @@ public class RelayCommand : ICommand
 
     public bool CanExecute(object? parameter) => true;
 
-    public void Execute(object? parameter) => _execute();
+    public void Execute(object? parameter) => _execute(parameter);
 }

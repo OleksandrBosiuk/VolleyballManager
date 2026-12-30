@@ -4,7 +4,7 @@ using VolleyballManager.Wpf.Services;
 namespace VolleyballManager.Wpf.ViewModels;
 
 /// <summary>
-/// Main window: three tabs and counters in the header.
+/// Main window: four tabs and counters in the header.
 /// A tab reloads its data when you switch to it, so changes made on one tab
 /// (for example a new player) are visible on the others.
 /// </summary>
@@ -22,6 +22,10 @@ public class MainViewModel : ObservableObject
         Players = new PlayersViewModel(service, dialogs);
         Teams = new TeamsViewModel(service, dialogs);
         Events = new EventsViewModel(service, dialogs);
+        Calendar = new CalendarViewModel(service, dialogs);
+
+        // Clicking an event in the calendar opens it on the Events tab.
+        Calendar.EventOpened += OpenEvent;
 
         Players.DataChanged += RefreshCounters;
         Teams.DataChanged += RefreshCounters;
@@ -34,6 +38,7 @@ public class MainViewModel : ObservableObject
     public PlayersViewModel Players { get; }
     public TeamsViewModel Teams { get; }
     public EventsViewModel Events { get; }
+    public CalendarViewModel Calendar { get; }
 
     public int PlayerCount { get => _playerCount; private set => SetProperty(ref _playerCount, value); }
     public int TeamCount { get => _teamCount; private set => SetProperty(ref _teamCount, value); }
@@ -50,12 +55,19 @@ public class MainViewModel : ObservableObject
             {
                 1 => Teams,
                 2 => Events,
+                3 => Calendar,
                 _ => Players
             };
             tab.ErrorMessage = string.Empty;
             tab.StatusMessage = string.Empty;
             tab.Refresh();
         }
+    }
+
+    private void OpenEvent(int eventId)
+    {
+        SelectedTabIndex = 2;
+        Events.SelectEvent(eventId);
     }
 
     private void RefreshCounters()

@@ -17,6 +17,8 @@ public static class VolleyRules
     public const int TournamentRegistrationClosesHoursBefore = 24;
     public const int MaxTrainingPlayers = 50;
     public const int MaxTournamentTeams = 16;
+    public const int MinDurationMinutes = 15;
+    public const int MaxDurationMinutes = 12 * 60;
 
     // ---------- Players ----------
 
@@ -72,12 +74,16 @@ public static class VolleyRules
     // ---------- Events ----------
 
     public static RuleResult ValidateEvent(EventType type, string title, string location,
-        DateTime startsAt, int min, int max, DateTime now)
+        DateTime startsAt, int durationMinutes, int min, int max, DateTime now)
     {
         var result = new RuleResult();
         result.AddErrorIf(string.IsNullOrWhiteSpace(title), "Enter the event title.");
         result.AddErrorIf(string.IsNullOrWhiteSpace(location), "Enter the location.");
         result.AddErrorIf(startsAt <= now, "The event must be in the future.");
+        result.AddErrorIf(durationMinutes < MinDurationMinutes || durationMinutes > MaxDurationMinutes,
+            $"The duration must be between {MinDurationMinutes} minutes and {MaxDurationMinutes / 60} hours.");
+        result.AddErrorIf(startsAt.AddMinutes(durationMinutes) > startsAt.Date.AddDays(1),
+            "The event must end on the same day it starts.");
         result.AddErrorIf(min < 1, "The minimum must be at least 1.");
         result.AddErrorIf(max < min, "The maximum cannot be less than the minimum.");
 

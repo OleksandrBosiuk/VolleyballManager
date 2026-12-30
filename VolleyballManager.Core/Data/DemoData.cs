@@ -31,13 +31,15 @@ internal static class DemoData
         var injured = db.Players.Single(p => p.Name == "Rasmus Org");
         injured.Status = PlayerStatus.Injured;
 
-        // Training next Tuesday: 10 places, 11 players added -> 1 on the waitlist.
-        DateTime nextTuesday = now.Date.AddDays(((int)DayOfWeek.Tuesday - (int)now.DayOfWeek + 7) % 7 + 7).AddHours(18);
+        // Training on Tuesday next week: 10 places, 11 players added -> 1 on the waitlist.
+        DateTime nextMonday = now.Date.AddDays(7 - ((int)now.DayOfWeek + 6) % 7);
+        DateTime nextTuesday = nextMonday.AddDays(1).AddHours(18);
         var training = new VolleyEvent
         {
             Type = EventType.Training,
             Title = "Tuesday training",
             StartsAt = nextTuesday,
+            DurationMinutes = 90,
             Location = "Kalev Sports Hall",
             MinParticipants = 6,
             MaxParticipants = 10
@@ -49,12 +51,41 @@ internal static class DemoData
             Type = EventType.Tournament,
             Title = "Winter Cup",
             StartsAt = now.Date.AddDays(21).AddHours(10),
+            DurationMinutes = 8 * 60,
             Location = "Kalev Sports Hall",
             MinParticipants = 3,
             MaxParticipants = 6
         };
 
-        db.Events.AddRange(training, futureTournament);
+        // A few more events, so the calendar has something to show this week and next week.
+        var evening = new VolleyEvent
+        {
+            Type = EventType.Training, Title = "Evening training", StartsAt = now.Date.AddDays(2).AddHours(18),
+            DurationMinutes = 90, Location = "Kalev Sports Hall", MinParticipants = 6, MaxParticipants = 12
+        };
+        var thursday = new VolleyEvent
+        {
+            Type = EventType.Training, Title = "Thursday training", StartsAt = nextMonday.AddDays(3).AddHours(19),
+            DurationMinutes = 120, Location = "University Sports Hall", MinParticipants = 6, MaxParticipants = 12
+        };
+        // Two trainings at the same time on Saturday: the calendar shows them side by side.
+        var morning = new VolleyEvent
+        {
+            Type = EventType.Training, Title = "Morning practice", StartsAt = nextMonday.AddDays(5).AddHours(10),
+            DurationMinutes = 90, Location = "Kalev Sports Hall", MinParticipants = 4, MaxParticipants = 8
+        };
+        var youth = new VolleyEvent
+        {
+            Type = EventType.Training, Title = "Beginners training", StartsAt = nextMonday.AddDays(5).AddHours(10).AddMinutes(30),
+            DurationMinutes = 90, Location = "University Sports Hall", MinParticipants = 4, MaxParticipants = 10
+        };
+        var cup = new VolleyEvent
+        {
+            Type = EventType.Tournament, Title = "Weekend Mini Cup", StartsAt = nextMonday.AddDays(6).AddHours(11),
+            DurationMinutes = 6 * 60, Location = "Kalev Sports Hall", MinParticipants = 2, MaxParticipants = 4
+        };
+
+        db.Events.AddRange(training, futureTournament, evening, thursday, morning, youth, cup);
         db.SaveChanges();
 
         var trainingPlayers = db.Players.ToList()
@@ -73,9 +104,30 @@ internal static class DemoData
             });
         }
 
+        // Some players on the other trainings too.
+        AddToTraining(db, thursday, trainingPlayers.Skip(2).Take(7), now);
+        AddToTraining(db, morning, trainingPlayers.Take(3), now);
+        AddToTraining(db, evening, trainingPlayers.Skip(4).Take(5), now);
+
+        db.Registrations.Add(new Registration { EventId = cup.Id, TeamId = tigers.Id, RegisteredAt = now.AddDays(-1) });
         db.Registrations.Add(new Registration { EventId = futureTournament.Id, TeamId = tigers.Id, RegisteredAt = now.AddDays(-2) });
         db.Registrations.Add(new Registration { EventId = futureTournament.Id, TeamId = sharks.Id, RegisteredAt = now.AddDays(-1) });
         db.SaveChanges();
+    }
+
+    private static void AddToTraining(AppDbContext db, VolleyEvent ev, IEnumerable<Player> players, DateTime now)
+    {
+        int i = 0;
+        foreach (var player in players)
+        {
+            db.Attendances.Add(new Attendance
+            {
+                EventId = ev.Id,
+                PlayerId = player.Id,
+                State = AttendanceState.Going,
+                AddedAt = now.AddHours(-10).AddMinutes(i++ * 5)
+            });
+        }
     }
 
     private static void AddPlayers(AppDbContext db, int? teamId, params string[] namesWithGender)

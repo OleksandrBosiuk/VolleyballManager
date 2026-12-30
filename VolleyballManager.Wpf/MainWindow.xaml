@@ -61,6 +61,9 @@
             <TabItem Header="Events">
                 <views:EventsView DataContext="{Binding Events}"/>
             </TabItem>
+            <TabItem Header="Calendar">
+                <views:CalendarView DataContext="{Binding Calendar}"/>
+            </TabItem>
         </TabControl>
     </DockPanel>
 </Window>

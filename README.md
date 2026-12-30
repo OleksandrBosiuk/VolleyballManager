@@ -28,10 +28,16 @@ nõuetele vastavad meeskonnad.
 - vihje, kas meeskond vastab turniiri nõuetele.
 
 **Üritused**
-- treeningu või turniiri loomine (pealkiri, aeg, koht, min/max);
+- treeningu või turniiri loomine (pealkiri, aeg, kestus, koht, min/max);
 - **treening:** administraator lisab mängijad treeningule; kui kohad on täis, satub mängija ootenimekirja;
   kui mängija treeningult eemaldatakse, tõstetakse esimene ootaja automaatselt osalejaks;
 - **turniir:** administraator registreerib meeskonnad ja vajadusel eemaldab need.
+
+**Kalender**
+- nädala vaade (esmaspäevast pühapäevani): iga üritus on plokk oma kellaajal, treeningud sinised, turniirid lillad;
+- samal ajal toimuvad üritused on kõrvuti, täis üritusel on märge FULL, tänane päev ja praegune kellaaeg on esile tõstetud;
+- nädalate vahel liikumine nooltega, nupuga „Today“ või kuupäeva valimisega;
+- plokile klõpsates avaneb üritus vahekaardil „Events“.
 
 ## Andmed (andmebaasi tabelid)
 
@@ -39,7 +45,7 @@ nõuetele vastavad meeskonnad.
 |---|---|
 | Players | Id, Name, Gender, Status, TeamId?, JerseyNumber? |
 | Teams | Id, Name |
-| Events | Id, Type (Training/Tournament), Title, StartsAt, Location, MinParticipants, MaxParticipants |
+| Events | Id, Type (Training/Tournament), Title, StartsAt, DurationMinutes, Location, MinParticipants, MaxParticipants |
 | Attendances | Id, EventId, PlayerId, State (Going/Waitlist), AddedAt — mängijad treeningul |
 | Registrations | Id, EventId, TeamId, RegisteredAt — turniiri registreeringud |
 
@@ -56,6 +62,7 @@ Treeningul tähendab Min/Max mängijate arvu (Max = kohti saalis), turniiril mee
 7. Turniirile registreeritakse ainult meeskondi, kus on vähemalt 6 tervet mängijat, neist vähemalt 2 naist (mix-reegel).
 8. Turniiril ei tohi olla rohkem meeskondi kui Max; registreerimine sulgub 24 tundi enne algust.
 9. Meeskonda ei saa kustutada, kui see on registreeritud tulevasele turniirile.
+10. Ürituse kestus on 15 minutist 12 tunnini ja üritus peab lõppema samal päeval, kui see algab.
 
 ## Projekti struktuur
 
@@ -84,6 +91,7 @@ Tühja andmebaasiga alustamiseks sulge rakendus ja kustuta see fail.
 - [x] Treeningud: mängijate lisamine ja ootenimekiri
 - [x] Turniirid: meeskondade registreerimine reeglitega
 - [x] Uus kujundus (MVVM, eraldi vaated, stiilid)
+- [x] Kalender: ürituste nädalavaade
 - [ ] Turniiri mängukava, tulemused ja turniiritabel
 - [x] Kohalik SQLite andmebaas (Entity Framework Core)
 - [ ] Testid reeglitele

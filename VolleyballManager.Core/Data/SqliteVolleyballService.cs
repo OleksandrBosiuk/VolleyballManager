@@ -19,7 +19,7 @@ public class SqliteVolleyballService : IVolleyballService
     /// a database file from an older version is then deleted and created again
     /// (EnsureCreated does not update an existing file).
     /// </summary>
-    private const int SchemaVersion = 1;
+    private const int SchemaVersion = 2; // 2: events got DurationMinutes
 
     private readonly string _dbPath;
     private readonly Func<DateTime> _now;
@@ -260,6 +260,7 @@ public class SqliteVolleyballService : IVolleyballService
                 Type = e.Type,
                 Title = e.Title,
                 StartsAt = e.StartsAt,
+                DurationMinutes = e.DurationMinutes,
                 Location = e.Location,
                 MinParticipants = e.MinParticipants,
                 MaxParticipants = e.MaxParticipants,
@@ -270,9 +271,9 @@ public class SqliteVolleyballService : IVolleyballService
             .ToList();
     }
 
-    public RuleResult AddEvent(EventType type, string title, DateTime startsAt, string location, int min, int max)
+    public RuleResult AddEvent(EventType type, string title, DateTime startsAt, int durationMinutes, string location, int min, int max)
     {
-        var check = VolleyRules.ValidateEvent(type, title, location, startsAt, min, max, _now());
+        var check = VolleyRules.ValidateEvent(type, title, location, startsAt, durationMinutes, min, max, _now());
         if (!check.IsValid) return check;
 
         using var db = Open();
@@ -281,6 +282,7 @@ public class SqliteVolleyballService : IVolleyballService
             Type = type,
             Title = title.Trim(),
             StartsAt = startsAt,
+            DurationMinutes = durationMinutes,
             Location = location.Trim(),
             MinParticipants = min,
             MaxParticipants = max
