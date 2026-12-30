@@ -1,3 +1,4 @@
+using VolleyballManager.Core.Resources;
 using VolleyballManager.Core.Services;
 using VolleyballManager.Wpf.Services;
 
@@ -15,6 +16,7 @@ public class MainViewModel : ObservableObject
     private int _playerCount;
     private int _teamCount;
     private int _upcomingEventCount;
+    private LanguageOption _selectedLanguage;
 
     public MainViewModel(IVolleyballService service, IDialogService dialogs)
     {
@@ -31,6 +33,9 @@ public class MainViewModel : ObservableObject
         Teams.DataChanged += RefreshCounters;
         Events.DataChanged += RefreshCounters;
 
+        string current = Strings.Culture?.TwoLetterISOLanguageName ?? LanguageSettings.Available[0].Code;
+        _selectedLanguage = Languages.FirstOrDefault(l => l.Code == current) ?? Languages[0];
+
         Players.Refresh();
         RefreshCounters();
     }
@@ -39,6 +44,22 @@ public class MainViewModel : ObservableObject
     public TeamsViewModel Teams { get; }
     public EventsViewModel Events { get; }
     public CalendarViewModel Calendar { get; }
+
+    /// <summary>Languages in the header's language picker.</summary>
+    public IReadOnlyList<LanguageOption> Languages => LanguageSettings.Available;
+
+    /// <summary>Raised with the language code when the admin picks another language.</summary>
+    public event Action<string>? LanguageChanged;
+
+    public LanguageOption SelectedLanguage
+    {
+        get => _selectedLanguage;
+        set
+        {
+            if (value == null || !SetProperty(ref _selectedLanguage, value)) return;
+            LanguageChanged?.Invoke(value.Code);
+        }
+    }
 
     public int PlayerCount { get => _playerCount; private set => SetProperty(ref _playerCount, value); }
     public int TeamCount { get => _teamCount; private set => SetProperty(ref _teamCount, value); }

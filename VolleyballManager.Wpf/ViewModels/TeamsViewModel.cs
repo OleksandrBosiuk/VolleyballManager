@@ -1,3 +1,4 @@
+using VolleyballManager.Core.Resources;
 using System.Collections.ObjectModel;
 using VolleyballManager.Core.Models;
 using VolleyballManager.Core.Rules;
@@ -59,16 +60,16 @@ public class TeamsViewModel : ViewModelBase
     {
         get
         {
-            if (SelectedTeam == null) return "Select a team on the left to see its roster.";
+            if (SelectedTeam == null) return Strings.Teams_SelectHint;
 
             int healthy = SelectedTeam.PlayerCount - SelectedTeam.InjuredCount;
             int healthyWomen = Members.Count(m => m.Gender == Gender.Female && m.Status == PlayerStatus.Active);
             bool ready = healthy >= VolleyRules.MinPlayersForTournament && healthyWomen >= VolleyRules.MinWomenForTournament;
 
-            return $"Players: {SelectedTeam.PlayerCount} (healthy {healthy}), women: {SelectedTeam.WomenCount}. " +
+            return string.Format(Strings.Teams_Info, SelectedTeam.PlayerCount, healthy, SelectedTeam.WomenCount) +
                    (ready
-                       ? "The team meets the tournament requirements."
-                       : $"A tournament needs at least {VolleyRules.MinPlayersForTournament} healthy players, including {VolleyRules.MinWomenForTournament} women.");
+                       ? Strings.Teams_MeetsRequirements
+                       : string.Format(Strings.Teams_Requirements, VolleyRules.MinPlayersForTournament, VolleyRules.MinWomenForTournament));
         }
     }
 
@@ -155,11 +156,11 @@ public class TeamsViewModel : ViewModelBase
     {
         if (SelectedTeam == null)
         {
-            ShowError("Select the team to delete.");
+            ShowError(Strings.Error_SelectTeamToDelete);
             return;
         }
 
-        if (!Dialogs.Confirm($"Delete the team \"{SelectedTeam.Name}\"? The players will stay, but without a team.")) return;
+        if (!Dialogs.Confirm(string.Format(Strings.Confirm_DeleteTeam, SelectedTeam.Name))) return;
 
         if (Show(Service.DeleteTeam(SelectedTeam.Id)))
         {
@@ -174,13 +175,13 @@ public class TeamsViewModel : ViewModelBase
     {
         if (SelectedTeam == null || SelectedFreePlayer == null)
         {
-            ShowError("Select a team and a player to add.");
+            ShowError(Strings.Error_SelectTeamAndPlayerToAdd);
             return;
         }
 
         if (!int.TryParse(JerseyNumber, out int number))
         {
-            ShowError("The jersey number must be a whole number.");
+            ShowError(Strings.Error_JerseyNumber);
             return;
         }
 
@@ -196,7 +197,7 @@ public class TeamsViewModel : ViewModelBase
     {
         if (SelectedMember == null)
         {
-            ShowError("Select the player to remove from the roster.");
+            ShowError(Strings.Error_SelectPlayerToRemoveFromRoster);
             return;
         }
 

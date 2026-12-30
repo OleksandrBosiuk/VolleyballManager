@@ -1,3 +1,4 @@
+using VolleyballManager.Core.Resources;
 using VolleyballManager.Core.Models;
 
 namespace VolleyballManager.Wpf;
@@ -7,14 +8,14 @@ public static class Texts
 {
     public static string For(object? value) => value switch
     {
-        Gender.Male => "Male",
-        Gender.Female => "Female",
-        PlayerStatus.Active => "Active",
-        PlayerStatus.Injured => "Injured",
-        EventType.Training => "Training",
-        EventType.Tournament => "Tournament",
-        AttendanceState.Going => "Going",
-        AttendanceState.Waitlist => "On waitlist",
+        Gender.Male => Strings.Enum_Male,
+        Gender.Female => Strings.Enum_Female,
+        PlayerStatus.Active => Strings.Enum_Active,
+        PlayerStatus.Injured => Strings.Enum_Injured,
+        EventType.Training => Strings.Enum_Training,
+        EventType.Tournament => Strings.Enum_Tournament,
+        AttendanceState.Going => Strings.Enum_Going,
+        AttendanceState.Waitlist => Strings.Enum_Waitlist,
         null => string.Empty,
         _ => value.ToString() ?? string.Empty
     };

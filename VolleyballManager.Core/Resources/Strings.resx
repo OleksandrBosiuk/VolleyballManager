@@ -1,0 +1,512 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    VolleyballManager texts shown to the user.
+    Strings.resx = English (default), Strings.et.resx = Estonian.
+    To add a language, copy Strings.resx to Strings.<code>.resx (for example Strings.ru.resx)
+    and translate the values. Keep the names and the {0}, {1} placeholders.
+  -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Subtitle" xml:space="preserve">
+    <value>Admin tool for managing a volleyball club</value>
+  </data>
+  <data name="Button_AddPlayer" xml:space="preserve">
+    <value>Add player</value>
+  </data>
+  <data name="Button_AddToTeam" xml:space="preserve">
+    <value>Add to team</value>
+  </data>
+  <data name="Button_AddToTraining" xml:space="preserve">
+    <value>Add to training</value>
+  </data>
+  <data name="Button_ClearForm" xml:space="preserve">
+    <value>Clear form</value>
+  </data>
+  <data name="Button_Create" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="Button_CreateEvent" xml:space="preserve">
+    <value>Create event</value>
+  </data>
+  <data name="Button_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Button_DeleteSelected" xml:space="preserve">
+    <value>Delete selected</value>
+  </data>
+  <data name="Button_DeleteSelectedTeam" xml:space="preserve">
+    <value>Delete selected team</value>
+  </data>
+  <data name="Button_Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="Button_RemoveFromTeam" xml:space="preserve">
+    <value>Remove from team</value>
+  </data>
+  <data name="Button_RemoveFromTraining" xml:space="preserve">
+    <value>Remove from training</value>
+  </data>
+  <data name="Button_RemoveTeam" xml:space="preserve">
+    <value>Remove team</value>
+  </data>
+  <data name="Button_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Calendar_Full" xml:space="preserve">
+    <value>FULL</value>
+  </data>
+  <data name="Calendar_FullSuffix" xml:space="preserve">
+    <value> (full)</value>
+  </data>
+  <data name="Calendar_NextWeek" xml:space="preserve">
+    <value>Next week</value>
+  </data>
+  <data name="Calendar_NoEvents" xml:space="preserve">
+    <value>No events this week.</value>
+  </data>
+  <data name="Calendar_PickDay" xml:space="preserve">
+    <value>Pick any day to see its week</value>
+  </data>
+  <data name="Calendar_PlayersCount" xml:space="preserve">
+    <value>{0} / {1} players</value>
+  </data>
+  <data name="Calendar_PreviousWeek" xml:space="preserve">
+    <value>Previous week</value>
+  </data>
+  <data name="Calendar_TeamsCount" xml:space="preserve">
+    <value>{0} / {1} teams</value>
+  </data>
+  <data name="Calendar_Today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Calendar_WeekSummary" xml:space="preserve">
+    <value>This week: {0} training(s), {1} tournament(s).</value>
+  </data>
+  <data name="Calendar_WeekTitle" xml:space="preserve">
+    <value>Week {0} · {1:dd.MM.yyyy} – {2:dd.MM.yyyy}</value>
+  </data>
+  <data name="Column_Added" xml:space="preserve">
+    <value>ADDED</value>
+  </data>
+  <data name="Column_DateTime" xml:space="preserve">
+    <value>DATE AND TIME</value>
+  </data>
+  <data name="Column_Gender" xml:space="preserve">
+    <value>GENDER</value>
+  </data>
+  <data name="Column_Location" xml:space="preserve">
+    <value>LOCATION</value>
+  </data>
+  <data name="Column_Name" xml:space="preserve">
+    <value>NAME</value>
+  </data>
+  <data name="Column_Number" xml:space="preserve">
+    <value>NO.</value>
+  </data>
+  <data name="Column_Participants" xml:space="preserve">
+    <value>PARTICIPANTS</value>
+  </data>
+  <data name="Column_Player" xml:space="preserve">
+    <value>PLAYER</value>
+  </data>
+  <data name="Column_Players" xml:space="preserve">
+    <value>PLAYERS</value>
+  </data>
+  <data name="Column_Status" xml:space="preserve">
+    <value>STATUS</value>
+  </data>
+  <data name="Column_Team" xml:space="preserve">
+    <value>TEAM</value>
+  </data>
+  <data name="Column_Title" xml:space="preserve">
+    <value>TITLE</value>
+  </data>
+  <data name="Column_Type" xml:space="preserve">
+    <value>TYPE</value>
+  </data>
+  <data name="Column_Women" xml:space="preserve">
+    <value>WOMEN</value>
+  </data>
+  <data name="Confirm_DeleteEvent" xml:space="preserve">
+    <value>Delete the event "{0}" with all its registrations and results?</value>
+  </data>
+  <data name="Confirm_DeletePlayer" xml:space="preserve">
+    <value>Delete the player "{0}"?</value>
+  </data>
+  <data name="Confirm_DeleteTeam" xml:space="preserve">
+    <value>Delete the team "{0}"? The players will stay, but without a team.</value>
+  </data>
+  <data name="Enum_Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Enum_Female" xml:space="preserve">
+    <value>Female</value>
+  </data>
+  <data name="Enum_Going" xml:space="preserve">
+    <value>Going</value>
+  </data>
+  <data name="Enum_Injured" xml:space="preserve">
+    <value>Injured</value>
+  </data>
+  <data name="Enum_Male" xml:space="preserve">
+    <value>Male</value>
+  </data>
+  <data name="Enum_Tournament" xml:space="preserve">
+    <value>Tournament</value>
+  </data>
+  <data name="Enum_Training" xml:space="preserve">
+    <value>Training</value>
+  </data>
+  <data name="Enum_Waitlist" xml:space="preserve">
+    <value>On waitlist</value>
+  </data>
+  <data name="Error_DatabaseOpen" xml:space="preserve">
+    <value>Could not open the database:
+</value>
+  </data>
+  <data name="Error_DurationNumber" xml:space="preserve">
+    <value>The duration must be a whole number of minutes, for example 90.</value>
+  </data>
+  <data name="Error_EventNotFound" xml:space="preserve">
+    <value>Event not found.</value>
+  </data>
+  <data name="Error_JerseyNumber" xml:space="preserve">
+    <value>The jersey number must be a whole number.</value>
+  </data>
+  <data name="Error_MinMaxNumbers" xml:space="preserve">
+    <value>Min and max must be whole numbers.</value>
+  </data>
+  <data name="Error_PlayerNotFound" xml:space="preserve">
+    <value>Player not found.</value>
+  </data>
+  <data name="Error_RegistrationNotFound" xml:space="preserve">
+    <value>Registration not found.</value>
+  </data>
+  <data name="Error_SelectDate" xml:space="preserve">
+    <value>Select a date.</value>
+  </data>
+  <data name="Error_SelectEventToDelete" xml:space="preserve">
+    <value>Select the event to delete.</value>
+  </data>
+  <data name="Error_SelectPlayerForTraining" xml:space="preserve">
+    <value>Select a player to add to the training.</value>
+  </data>
+  <data name="Error_SelectPlayerToDelete" xml:space="preserve">
+    <value>Select the player to delete in the table.</value>
+  </data>
+  <data name="Error_SelectPlayerToEdit" xml:space="preserve">
+    <value>Select the player to edit in the table.</value>
+  </data>
+  <data name="Error_SelectPlayerToRemoveFromRoster" xml:space="preserve">
+    <value>Select the player to remove from the roster.</value>
+  </data>
+  <data name="Error_SelectPlayerToRemoveFromTraining" xml:space="preserve">
+    <value>Select the player to remove from the training.</value>
+  </data>
+  <data name="Error_SelectTeamAndPlayer" xml:space="preserve">
+    <value>Select a team and a player.</value>
+  </data>
+  <data name="Error_SelectTeamAndPlayerToAdd" xml:space="preserve">
+    <value>Select a team and a player to add.</value>
+  </data>
+  <data name="Error_SelectTeamToDelete" xml:space="preserve">
+    <value>Select the team to delete.</value>
+  </data>
+  <data name="Error_SelectTeamToRegister" xml:space="preserve">
+    <value>Select a team to register.</value>
+  </data>
+  <data name="Error_SelectTeamToRemove" xml:space="preserve">
+    <value>Select the team to remove.</value>
+  </data>
+  <data name="Error_SelectTournamentAndTeam" xml:space="preserve">
+    <value>Select a tournament and a team.</value>
+  </data>
+  <data name="Error_SelectTrainingAndPlayer" xml:space="preserve">
+    <value>Select a training and a player.</value>
+  </data>
+  <data name="Error_TeamNotFound" xml:space="preserve">
+    <value>Team not found.</value>
+  </data>
+  <data name="Error_TimeFormat" xml:space="preserve">
+    <value>The time must be in HH:mm format, for example 18:30.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>An error occurred:
+</value>
+  </data>
+  <data name="Events_AddPlayerHeader" xml:space="preserve">
+    <value>Add a player</value>
+  </data>
+  <data name="Events_AvailablePlayersHint" xml:space="preserve">
+    <value>The list shows healthy players who are not on this training yet.</value>
+  </data>
+  <data name="Events_DetailsTitle" xml:space="preserve">
+    <value>{0}: {1}, {2}, {3}</value>
+  </data>
+  <data name="Events_DurationTip" xml:space="preserve">
+    <value>For example 90 for a training, 480 for a tournament day</value>
+  </data>
+  <data name="Events_FormHint" xml:space="preserve">
+    <value>Add players to a training (when it is full, they go on the waitlist). Teams can be registered for a tournament until 24 hours before it starts.</value>
+  </data>
+  <data name="Events_NewEvent" xml:space="preserve">
+    <value>New event</value>
+  </data>
+  <data name="Events_PlayersMissing" xml:space="preserve">
+    <value>{0} more player(s) needed for the training to take place (minimum {1}).</value>
+  </data>
+  <data name="Events_RegisterTeamHeader" xml:space="preserve">
+    <value>Register a team</value>
+  </data>
+  <data name="Events_SelectHint" xml:space="preserve">
+    <value>Select an event to see its participants.</value>
+  </data>
+  <data name="Events_TeamRequirementHint" xml:space="preserve">
+    <value>A team needs at least 6 healthy players, including 2 women.</value>
+  </data>
+  <data name="Events_TimeTip" xml:space="preserve">
+    <value>HH:mm, for example 18:30</value>
+  </data>
+  <data name="Events_TournamentSummary" xml:space="preserve">
+    <value>Registered {0} / {1} teams (at least {2} needed). Registration closes {3:dd.MM.yyyy HH:mm}.</value>
+  </data>
+  <data name="Events_TrainingCounts" xml:space="preserve">
+    <value>Going {0} / {1}, waiting {2}. </value>
+  </data>
+  <data name="Events_TrainingTakesPlace" xml:space="preserve">
+    <value>The training will take place.</value>
+  </data>
+  <data name="Header_EventsCounter" xml:space="preserve">
+    <value>upcoming events</value>
+  </data>
+  <data name="Header_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Header_PlayersCounter" xml:space="preserve">
+    <value>players</value>
+  </data>
+  <data name="Header_TeamsCounter" xml:space="preserve">
+    <value>teams</value>
+  </data>
+  <data name="Label_Date" xml:space="preserve">
+    <value>DATE</value>
+  </data>
+  <data name="Label_Duration" xml:space="preserve">
+    <value>DURATION (MINUTES)</value>
+  </data>
+  <data name="Label_JerseyNumber" xml:space="preserve">
+    <value>JERSEY NUMBER (1–99)</value>
+  </data>
+  <data name="Label_PlayersMinMax" xml:space="preserve">
+    <value>PLAYERS (MIN / MAX PLACES)</value>
+  </data>
+  <data name="Label_TeamsMinMax" xml:space="preserve">
+    <value>TEAMS (MIN / MAX)</value>
+  </data>
+  <data name="Label_Time" xml:space="preserve">
+    <value>TIME</value>
+  </data>
+  <data name="Msg_AddedToTeam" xml:space="preserve">
+    <value>{0} (no. {1}) added to team "{2}".</value>
+  </data>
+  <data name="Msg_AddedToTraining" xml:space="preserve">
+    <value>{0} added to the training.</value>
+  </data>
+  <data name="Msg_AddedToWaitlist" xml:space="preserve">
+    <value>The training is full, {0} was added to the waitlist.</value>
+  </data>
+  <data name="Msg_EventCreated" xml:space="preserve">
+    <value>Event "{0}" created.</value>
+  </data>
+  <data name="Msg_EventDeleted" xml:space="preserve">
+    <value>Event "{0}" deleted.</value>
+  </data>
+  <data name="Msg_MovedUpFromWaitlist" xml:space="preserve">
+    <value> {0} moved up from the waitlist.</value>
+  </data>
+  <data name="Msg_PlayerAdded" xml:space="preserve">
+    <value>Player "{0}" added.</value>
+  </data>
+  <data name="Msg_PlayerDeleted" xml:space="preserve">
+    <value>Player "{0}" deleted.</value>
+  </data>
+  <data name="Msg_PlayerRemovedFromTraining" xml:space="preserve">
+    <value>Player removed from the training.</value>
+  </data>
+  <data name="Msg_PlayerSaved" xml:space="preserve">
+    <value>Player "{0}" saved.{1}</value>
+  </data>
+  <data name="Msg_RemovedFromTeam" xml:space="preserve">
+    <value>{0} removed from the team.</value>
+  </data>
+  <data name="Msg_RemovedFromTrainings" xml:space="preserve">
+    <value> Removed from {0} upcoming training(s).</value>
+  </data>
+  <data name="Msg_TeamCreated" xml:space="preserve">
+    <value>Team "{0}" created.</value>
+  </data>
+  <data name="Msg_TeamDeleted" xml:space="preserve">
+    <value>Team "{0}" deleted.</value>
+  </data>
+  <data name="Msg_TeamRegistered" xml:space="preserve">
+    <value>Team "{0}" registered.</value>
+  </data>
+  <data name="Msg_TeamRemovedFromTournament" xml:space="preserve">
+    <value>Team removed from the tournament.</value>
+  </data>
+  <data name="Players_EditTitle" xml:space="preserve">
+    <value>Edit player</value>
+  </data>
+  <data name="Players_FormHint" xml:space="preserve">
+    <value>Select a player in the table to edit their details.</value>
+  </data>
+  <data name="Players_NewTitle" xml:space="preserve">
+    <value>New player</value>
+  </data>
+  <data name="Players_Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Players_SearchTip" xml:space="preserve">
+    <value>Search by player name or team</value>
+  </data>
+  <data name="Players_Summary" xml:space="preserve">
+    <value>Total {0} players, women {1}, injured {2}</value>
+  </data>
+  <data name="Rule_DurationRange" xml:space="preserve">
+    <value>The duration must be between {0} minutes and {1} hours.</value>
+  </data>
+  <data name="Rule_EnterEventTitle" xml:space="preserve">
+    <value>Enter the event title.</value>
+  </data>
+  <data name="Rule_EnterLocation" xml:space="preserve">
+    <value>Enter the location.</value>
+  </data>
+  <data name="Rule_EnterPlayerName" xml:space="preserve">
+    <value>Enter the player's name.</value>
+  </data>
+  <data name="Rule_EnterTeamName" xml:space="preserve">
+    <value>Enter the team name.</value>
+  </data>
+  <data name="Rule_EventInFuture" xml:space="preserve">
+    <value>The event must be in the future.</value>
+  </data>
+  <data name="Rule_EventSameDay" xml:space="preserve">
+    <value>The event must end on the same day it starts.</value>
+  </data>
+  <data name="Rule_InjuredCannotTrain" xml:space="preserve">
+    <value>An injured player cannot be added to a training.</value>
+  </data>
+  <data name="Rule_JerseyRange" xml:space="preserve">
+    <value>The jersey number must be between {0} and {1}.</value>
+  </data>
+  <data name="Rule_JerseyTaken" xml:space="preserve">
+    <value>Number {0} is already taken in this team.</value>
+  </data>
+  <data name="Rule_MaxLessThanMin" xml:space="preserve">
+    <value>The maximum cannot be less than the minimum.</value>
+  </data>
+  <data name="Rule_MinAtLeastOne" xml:space="preserve">
+    <value>The minimum must be at least 1.</value>
+  </data>
+  <data name="Rule_NameTooLong" xml:space="preserve">
+    <value>The name is too long (max {0} characters).</value>
+  </data>
+  <data name="Rule_PlayerAlreadyOnTraining" xml:space="preserve">
+    <value>The player is already on this training.</value>
+  </data>
+  <data name="Rule_PlayerInOtherTeam" xml:space="preserve">
+    <value>The player is already in another team. Remove them from it first.</value>
+  </data>
+  <data name="Rule_RegistrationClosed" xml:space="preserve">
+    <value>Registration closed on {0:dd.MM.yyyy HH:mm}.</value>
+  </data>
+  <data name="Rule_TeamAlreadyRegistered" xml:space="preserve">
+    <value>The team is already registered.</value>
+  </data>
+  <data name="Rule_TeamInUpcomingTournament" xml:space="preserve">
+    <value>The team is registered for the upcoming tournament "{0}". Remove the registration before deleting.</value>
+  </data>
+  <data name="Rule_TeamMinHealthy" xml:space="preserve">
+    <value>The team needs at least {0} healthy players (currently {1}).</value>
+  </data>
+  <data name="Rule_TeamMinWomen" xml:space="preserve">
+    <value>The team needs at least {0} healthy female players (currently {1}).</value>
+  </data>
+  <data name="Rule_TeamNameExists" xml:space="preserve">
+    <value>A team with this name already exists.</value>
+  </data>
+  <data name="Rule_TournamentFull" xml:space="preserve">
+    <value>The tournament is full (max {0} teams).</value>
+  </data>
+  <data name="Rule_TournamentMaxTeams" xml:space="preserve">
+    <value>A tournament can have at most {0} teams.</value>
+  </data>
+  <data name="Rule_TournamentMinTwoTeams" xml:space="preserve">
+    <value>A tournament needs at least 2 teams.</value>
+  </data>
+  <data name="Rule_TournamentOnlyTeams" xml:space="preserve">
+    <value>Only teams can be registered for a tournament, not individual players.</value>
+  </data>
+  <data name="Rule_TournamentStartsLater" xml:space="preserve">
+    <value>A tournament must start at least {0} hours from now, so there is time to register teams.</value>
+  </data>
+  <data name="Rule_TrainingMaxPlayers" xml:space="preserve">
+    <value>A training can have at most {0} players.</value>
+  </data>
+  <data name="Rule_TrainingOnlyPlayers" xml:space="preserve">
+    <value>Only players can be added to a training, not teams.</value>
+  </data>
+  <data name="Rule_TrainingStarted" xml:space="preserve">
+    <value>The training has already started, players can no longer be added.</value>
+  </data>
+  <data name="Tab_Calendar" xml:space="preserve">
+    <value>Calendar</value>
+  </data>
+  <data name="Tab_Events" xml:space="preserve">
+    <value>Events</value>
+  </data>
+  <data name="Tab_Players" xml:space="preserve">
+    <value>Players</value>
+  </data>
+  <data name="Tab_Teams" xml:space="preserve">
+    <value>Teams</value>
+  </data>
+  <data name="Teams_FreePlayersHint" xml:space="preserve">
+    <value>The list shows players who do not have a team yet.</value>
+  </data>
+  <data name="Teams_Info" xml:space="preserve">
+    <value>Players: {0} (healthy {1}), women: {2}. </value>
+  </data>
+  <data name="Teams_MeetsRequirements" xml:space="preserve">
+    <value>The team meets the tournament requirements.</value>
+  </data>
+  <data name="Teams_NewTeam" xml:space="preserve">
+    <value>New team</value>
+  </data>
+  <data name="Teams_Requirements" xml:space="preserve">
+    <value>A tournament needs at least {0} healthy players, including {1} women.</value>
+  </data>
+  <data name="Teams_Roster" xml:space="preserve">
+    <value>Roster</value>
+  </data>
+  <data name="Teams_SelectHint" xml:space="preserve">
+    <value>Select a team on the left to see its roster.</value>
+  </data>
+  <data name="Title_Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Title_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+</root>

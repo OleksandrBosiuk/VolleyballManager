@@ -1,0 +1,512 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    VolleyballManager texts shown to the user.
+    Strings.resx = English (default), Strings.et.resx = Estonian.
+    To add a language, copy Strings.resx to Strings.<code>.resx (for example Strings.ru.resx)
+    and translate the values. Keep the names and the {0}, {1} placeholders.
+  -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Subtitle" xml:space="preserve">
+    <value>Võrkpalliklubi haldamise tööriist administraatorile</value>
+  </data>
+  <data name="Button_AddPlayer" xml:space="preserve">
+    <value>Lisa mängija</value>
+  </data>
+  <data name="Button_AddToTeam" xml:space="preserve">
+    <value>Lisa meeskonda</value>
+  </data>
+  <data name="Button_AddToTraining" xml:space="preserve">
+    <value>Lisa treeningule</value>
+  </data>
+  <data name="Button_ClearForm" xml:space="preserve">
+    <value>Tühjenda vorm</value>
+  </data>
+  <data name="Button_Create" xml:space="preserve">
+    <value>Loo</value>
+  </data>
+  <data name="Button_CreateEvent" xml:space="preserve">
+    <value>Loo üritus</value>
+  </data>
+  <data name="Button_Delete" xml:space="preserve">
+    <value>Kustuta</value>
+  </data>
+  <data name="Button_DeleteSelected" xml:space="preserve">
+    <value>Kustuta valitud</value>
+  </data>
+  <data name="Button_DeleteSelectedTeam" xml:space="preserve">
+    <value>Kustuta valitud meeskond</value>
+  </data>
+  <data name="Button_Register" xml:space="preserve">
+    <value>Registreeri</value>
+  </data>
+  <data name="Button_RemoveFromTeam" xml:space="preserve">
+    <value>Eemalda meeskonnast</value>
+  </data>
+  <data name="Button_RemoveFromTraining" xml:space="preserve">
+    <value>Eemalda treeningult</value>
+  </data>
+  <data name="Button_RemoveTeam" xml:space="preserve">
+    <value>Eemalda meeskond</value>
+  </data>
+  <data name="Button_Save" xml:space="preserve">
+    <value>Salvesta</value>
+  </data>
+  <data name="Calendar_Full" xml:space="preserve">
+    <value>TÄIS</value>
+  </data>
+  <data name="Calendar_FullSuffix" xml:space="preserve">
+    <value> (täis)</value>
+  </data>
+  <data name="Calendar_NextWeek" xml:space="preserve">
+    <value>Järgmine nädal</value>
+  </data>
+  <data name="Calendar_NoEvents" xml:space="preserve">
+    <value>Sellel nädalal üritusi ei ole.</value>
+  </data>
+  <data name="Calendar_PickDay" xml:space="preserve">
+    <value>Vali päev, et näha selle nädalat</value>
+  </data>
+  <data name="Calendar_PlayersCount" xml:space="preserve">
+    <value>{0} / {1} mängijat</value>
+  </data>
+  <data name="Calendar_PreviousWeek" xml:space="preserve">
+    <value>Eelmine nädal</value>
+  </data>
+  <data name="Calendar_TeamsCount" xml:space="preserve">
+    <value>{0} / {1} meeskonda</value>
+  </data>
+  <data name="Calendar_Today" xml:space="preserve">
+    <value>Täna</value>
+  </data>
+  <data name="Calendar_WeekSummary" xml:space="preserve">
+    <value>Sel nädalal: treeninguid {0}, turniire {1}.</value>
+  </data>
+  <data name="Calendar_WeekTitle" xml:space="preserve">
+    <value>Nädal {0} · {1:dd.MM.yyyy} – {2:dd.MM.yyyy}</value>
+  </data>
+  <data name="Column_Added" xml:space="preserve">
+    <value>LISATUD</value>
+  </data>
+  <data name="Column_DateTime" xml:space="preserve">
+    <value>KUUPÄEV JA AEG</value>
+  </data>
+  <data name="Column_Gender" xml:space="preserve">
+    <value>SUGU</value>
+  </data>
+  <data name="Column_Location" xml:space="preserve">
+    <value>KOHT</value>
+  </data>
+  <data name="Column_Name" xml:space="preserve">
+    <value>NIMI</value>
+  </data>
+  <data name="Column_Number" xml:space="preserve">
+    <value>NR</value>
+  </data>
+  <data name="Column_Participants" xml:space="preserve">
+    <value>OSALEJAD</value>
+  </data>
+  <data name="Column_Player" xml:space="preserve">
+    <value>MÄNGIJA</value>
+  </data>
+  <data name="Column_Players" xml:space="preserve">
+    <value>MÄNGIJAID</value>
+  </data>
+  <data name="Column_Status" xml:space="preserve">
+    <value>STAATUS</value>
+  </data>
+  <data name="Column_Team" xml:space="preserve">
+    <value>MEESKOND</value>
+  </data>
+  <data name="Column_Title" xml:space="preserve">
+    <value>PEALKIRI</value>
+  </data>
+  <data name="Column_Type" xml:space="preserve">
+    <value>TÜÜP</value>
+  </data>
+  <data name="Column_Women" xml:space="preserve">
+    <value>NAISI</value>
+  </data>
+  <data name="Confirm_DeleteEvent" xml:space="preserve">
+    <value>Kas kustutada üritus „{0}“ koos kõigi registreeringutega?</value>
+  </data>
+  <data name="Confirm_DeletePlayer" xml:space="preserve">
+    <value>Kas kustutada mängija „{0}“?</value>
+  </data>
+  <data name="Confirm_DeleteTeam" xml:space="preserve">
+    <value>Kas kustutada meeskond „{0}“? Mängijad jäävad alles, kuid ilma meeskonnata.</value>
+  </data>
+  <data name="Enum_Active" xml:space="preserve">
+    <value>Aktiivne</value>
+  </data>
+  <data name="Enum_Female" xml:space="preserve">
+    <value>Naine</value>
+  </data>
+  <data name="Enum_Going" xml:space="preserve">
+    <value>Osaleb</value>
+  </data>
+  <data name="Enum_Injured" xml:space="preserve">
+    <value>Vigastatud</value>
+  </data>
+  <data name="Enum_Male" xml:space="preserve">
+    <value>Mees</value>
+  </data>
+  <data name="Enum_Tournament" xml:space="preserve">
+    <value>Turniir</value>
+  </data>
+  <data name="Enum_Training" xml:space="preserve">
+    <value>Treening</value>
+  </data>
+  <data name="Enum_Waitlist" xml:space="preserve">
+    <value>Ootel</value>
+  </data>
+  <data name="Error_DatabaseOpen" xml:space="preserve">
+    <value>Andmebaasi ei õnnestunud avada:
+</value>
+  </data>
+  <data name="Error_DurationNumber" xml:space="preserve">
+    <value>Kestus peab olema täisarv minutites, näiteks 90.</value>
+  </data>
+  <data name="Error_EventNotFound" xml:space="preserve">
+    <value>Üritust ei leitud.</value>
+  </data>
+  <data name="Error_JerseyNumber" xml:space="preserve">
+    <value>Särginumber peab olema täisarv.</value>
+  </data>
+  <data name="Error_MinMaxNumbers" xml:space="preserve">
+    <value>Min ja max peavad olema täisarvud.</value>
+  </data>
+  <data name="Error_PlayerNotFound" xml:space="preserve">
+    <value>Mängijat ei leitud.</value>
+  </data>
+  <data name="Error_RegistrationNotFound" xml:space="preserve">
+    <value>Registreeringut ei leitud.</value>
+  </data>
+  <data name="Error_SelectDate" xml:space="preserve">
+    <value>Vali kuupäev.</value>
+  </data>
+  <data name="Error_SelectEventToDelete" xml:space="preserve">
+    <value>Vali üritus, mida kustutada.</value>
+  </data>
+  <data name="Error_SelectPlayerForTraining" xml:space="preserve">
+    <value>Vali mängija, keda treeningule lisada.</value>
+  </data>
+  <data name="Error_SelectPlayerToDelete" xml:space="preserve">
+    <value>Vali tabelist mängija, keda kustutada.</value>
+  </data>
+  <data name="Error_SelectPlayerToEdit" xml:space="preserve">
+    <value>Vali tabelist mängija, keda muuta.</value>
+  </data>
+  <data name="Error_SelectPlayerToRemoveFromRoster" xml:space="preserve">
+    <value>Vali koosseisust mängija, keda eemaldada.</value>
+  </data>
+  <data name="Error_SelectPlayerToRemoveFromTraining" xml:space="preserve">
+    <value>Vali mängija, keda treeningult eemaldada.</value>
+  </data>
+  <data name="Error_SelectTeamAndPlayer" xml:space="preserve">
+    <value>Vali meeskond ja mängija.</value>
+  </data>
+  <data name="Error_SelectTeamAndPlayerToAdd" xml:space="preserve">
+    <value>Vali meeskond ja mängija, keda lisada.</value>
+  </data>
+  <data name="Error_SelectTeamToDelete" xml:space="preserve">
+    <value>Vali meeskond, mida kustutada.</value>
+  </data>
+  <data name="Error_SelectTeamToRegister" xml:space="preserve">
+    <value>Vali meeskond, keda registreerida.</value>
+  </data>
+  <data name="Error_SelectTeamToRemove" xml:space="preserve">
+    <value>Vali meeskond, keda eemaldada.</value>
+  </data>
+  <data name="Error_SelectTournamentAndTeam" xml:space="preserve">
+    <value>Vali turniir ja meeskond.</value>
+  </data>
+  <data name="Error_SelectTrainingAndPlayer" xml:space="preserve">
+    <value>Vali treening ja mängija.</value>
+  </data>
+  <data name="Error_TeamNotFound" xml:space="preserve">
+    <value>Meeskonda ei leitud.</value>
+  </data>
+  <data name="Error_TimeFormat" xml:space="preserve">
+    <value>Kellaaeg peab olema kujul HH:mm, näiteks 18:30.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Tekkis viga:
+</value>
+  </data>
+  <data name="Events_AddPlayerHeader" xml:space="preserve">
+    <value>Lisa mängija</value>
+  </data>
+  <data name="Events_AvailablePlayersHint" xml:space="preserve">
+    <value>Nimekirjas on terved mängijad, keda sellel treeningul veel pole.</value>
+  </data>
+  <data name="Events_DetailsTitle" xml:space="preserve">
+    <value>{0}: {1}, {2}, {3}</value>
+  </data>
+  <data name="Events_DurationTip" xml:space="preserve">
+    <value>Näiteks 90 treeningule, 480 turniiripäevale</value>
+  </data>
+  <data name="Events_FormHint" xml:space="preserve">
+    <value>Lisa mängijad treeningule (kui kohad on täis, satuvad nad ootenimekirja). Meeskondi saab turniirile registreerida kuni 24 tundi enne algust.</value>
+  </data>
+  <data name="Events_NewEvent" xml:space="preserve">
+    <value>Uus üritus</value>
+  </data>
+  <data name="Events_PlayersMissing" xml:space="preserve">
+    <value>Treeningu toimumiseks on puudu {0} mängijat (miinimum {1}).</value>
+  </data>
+  <data name="Events_RegisterTeamHeader" xml:space="preserve">
+    <value>Registreeri meeskond</value>
+  </data>
+  <data name="Events_SelectHint" xml:space="preserve">
+    <value>Vali üritus, et näha osalejaid.</value>
+  </data>
+  <data name="Events_TeamRequirementHint" xml:space="preserve">
+    <value>Meeskonnas peab olema vähemalt 6 tervet mängijat, neist 2 naist.</value>
+  </data>
+  <data name="Events_TimeTip" xml:space="preserve">
+    <value>HH:mm, näiteks 18:30</value>
+  </data>
+  <data name="Events_TournamentSummary" xml:space="preserve">
+    <value>Registreeritud {0} / {1} meeskonda (vaja vähemalt {2}). Registreerimine sulgub {3:dd.MM.yyyy HH:mm}.</value>
+  </data>
+  <data name="Events_TrainingCounts" xml:space="preserve">
+    <value>Osaleb {0} / {1}, ootel {2}. </value>
+  </data>
+  <data name="Events_TrainingTakesPlace" xml:space="preserve">
+    <value>Treening toimub.</value>
+  </data>
+  <data name="Header_EventsCounter" xml:space="preserve">
+    <value>tulevast üritust</value>
+  </data>
+  <data name="Header_Language" xml:space="preserve">
+    <value>Keel</value>
+  </data>
+  <data name="Header_PlayersCounter" xml:space="preserve">
+    <value>mängijat</value>
+  </data>
+  <data name="Header_TeamsCounter" xml:space="preserve">
+    <value>meeskonda</value>
+  </data>
+  <data name="Label_Date" xml:space="preserve">
+    <value>KUUPÄEV</value>
+  </data>
+  <data name="Label_Duration" xml:space="preserve">
+    <value>KESTUS (MINUTIT)</value>
+  </data>
+  <data name="Label_JerseyNumber" xml:space="preserve">
+    <value>SÄRGINUMBER (1–99)</value>
+  </data>
+  <data name="Label_PlayersMinMax" xml:space="preserve">
+    <value>MÄNGIJAD (MIN / MAX KOHTI)</value>
+  </data>
+  <data name="Label_TeamsMinMax" xml:space="preserve">
+    <value>MEESKONNAD (MIN / MAX)</value>
+  </data>
+  <data name="Label_Time" xml:space="preserve">
+    <value>KELL</value>
+  </data>
+  <data name="Msg_AddedToTeam" xml:space="preserve">
+    <value>{0} (nr {1}) lisati meeskonda „{2}“.</value>
+  </data>
+  <data name="Msg_AddedToTraining" xml:space="preserve">
+    <value>{0} lisati treeningule.</value>
+  </data>
+  <data name="Msg_AddedToWaitlist" xml:space="preserve">
+    <value>Treening on täis, {0} lisati ootenimekirja.</value>
+  </data>
+  <data name="Msg_EventCreated" xml:space="preserve">
+    <value>Üritus „{0}“ loodi.</value>
+  </data>
+  <data name="Msg_EventDeleted" xml:space="preserve">
+    <value>Üritus „{0}“ kustutati.</value>
+  </data>
+  <data name="Msg_MovedUpFromWaitlist" xml:space="preserve">
+    <value> {0} tõsteti ootenimekirjast osalejaks.</value>
+  </data>
+  <data name="Msg_PlayerAdded" xml:space="preserve">
+    <value>Mängija „{0}“ lisati.</value>
+  </data>
+  <data name="Msg_PlayerDeleted" xml:space="preserve">
+    <value>Mängija „{0}“ kustutati.</value>
+  </data>
+  <data name="Msg_PlayerRemovedFromTraining" xml:space="preserve">
+    <value>Mängija eemaldati treeningult.</value>
+  </data>
+  <data name="Msg_PlayerSaved" xml:space="preserve">
+    <value>Mängija „{0}“ salvestati.{1}</value>
+  </data>
+  <data name="Msg_RemovedFromTeam" xml:space="preserve">
+    <value>{0} eemaldati meeskonnast.</value>
+  </data>
+  <data name="Msg_RemovedFromTrainings" xml:space="preserve">
+    <value> Eemaldatud {0} tulevaselt treeningult.</value>
+  </data>
+  <data name="Msg_TeamCreated" xml:space="preserve">
+    <value>Meeskond „{0}“ loodi.</value>
+  </data>
+  <data name="Msg_TeamDeleted" xml:space="preserve">
+    <value>Meeskond „{0}“ kustutati.</value>
+  </data>
+  <data name="Msg_TeamRegistered" xml:space="preserve">
+    <value>Meeskond „{0}“ registreeriti.</value>
+  </data>
+  <data name="Msg_TeamRemovedFromTournament" xml:space="preserve">
+    <value>Meeskond eemaldati turniirilt.</value>
+  </data>
+  <data name="Players_EditTitle" xml:space="preserve">
+    <value>Muuda mängijat</value>
+  </data>
+  <data name="Players_FormHint" xml:space="preserve">
+    <value>Vali tabelist mängija, et tema andmeid muuta.</value>
+  </data>
+  <data name="Players_NewTitle" xml:space="preserve">
+    <value>Uus mängija</value>
+  </data>
+  <data name="Players_Search" xml:space="preserve">
+    <value>Otsing</value>
+  </data>
+  <data name="Players_SearchTip" xml:space="preserve">
+    <value>Otsi mängija nime või meeskonna järgi</value>
+  </data>
+  <data name="Players_Summary" xml:space="preserve">
+    <value>Kokku {0} mängijat, naisi {1}, vigastatud {2}</value>
+  </data>
+  <data name="Rule_DurationRange" xml:space="preserve">
+    <value>Kestus peab olema {0} minutist kuni {1} tunnini.</value>
+  </data>
+  <data name="Rule_EnterEventTitle" xml:space="preserve">
+    <value>Sisesta ürituse pealkiri.</value>
+  </data>
+  <data name="Rule_EnterLocation" xml:space="preserve">
+    <value>Sisesta toimumiskoht.</value>
+  </data>
+  <data name="Rule_EnterPlayerName" xml:space="preserve">
+    <value>Sisesta mängija nimi.</value>
+  </data>
+  <data name="Rule_EnterTeamName" xml:space="preserve">
+    <value>Sisesta meeskonna nimi.</value>
+  </data>
+  <data name="Rule_EventInFuture" xml:space="preserve">
+    <value>Üritus peab toimuma tulevikus.</value>
+  </data>
+  <data name="Rule_EventSameDay" xml:space="preserve">
+    <value>Üritus peab lõppema samal päeval, kui see algab.</value>
+  </data>
+  <data name="Rule_InjuredCannotTrain" xml:space="preserve">
+    <value>Vigastatud mängijat ei saa treeningule lisada.</value>
+  </data>
+  <data name="Rule_JerseyRange" xml:space="preserve">
+    <value>Särginumber peab olema vahemikus {0}–{1}.</value>
+  </data>
+  <data name="Rule_JerseyTaken" xml:space="preserve">
+    <value>Number {0} on selles meeskonnas juba võetud.</value>
+  </data>
+  <data name="Rule_MaxLessThanMin" xml:space="preserve">
+    <value>Maksimum ei tohi olla väiksem kui miinimum.</value>
+  </data>
+  <data name="Rule_MinAtLeastOne" xml:space="preserve">
+    <value>Miinimum peab olema vähemalt 1.</value>
+  </data>
+  <data name="Rule_NameTooLong" xml:space="preserve">
+    <value>Nimi on liiga pikk (kuni {0} tähemärki).</value>
+  </data>
+  <data name="Rule_PlayerAlreadyOnTraining" xml:space="preserve">
+    <value>Mängija on juba sellel treeningul.</value>
+  </data>
+  <data name="Rule_PlayerInOtherTeam" xml:space="preserve">
+    <value>Mängija on juba teises meeskonnas. Eemalda ta sealt enne.</value>
+  </data>
+  <data name="Rule_RegistrationClosed" xml:space="preserve">
+    <value>Registreerimine suleti {0:dd.MM.yyyy HH:mm}.</value>
+  </data>
+  <data name="Rule_TeamAlreadyRegistered" xml:space="preserve">
+    <value>Meeskond on juba registreeritud.</value>
+  </data>
+  <data name="Rule_TeamInUpcomingTournament" xml:space="preserve">
+    <value>Meeskond on registreeritud tulevasele turniirile „{0}“. Eemalda registreering enne kustutamist.</value>
+  </data>
+  <data name="Rule_TeamMinHealthy" xml:space="preserve">
+    <value>Meeskonnas peab olema vähemalt {0} tervet mängijat (praegu {1}).</value>
+  </data>
+  <data name="Rule_TeamMinWomen" xml:space="preserve">
+    <value>Meeskonnas peab olema vähemalt {0} tervet naismängijat (praegu {1}).</value>
+  </data>
+  <data name="Rule_TeamNameExists" xml:space="preserve">
+    <value>Sellise nimega meeskond on juba olemas.</value>
+  </data>
+  <data name="Rule_TournamentFull" xml:space="preserve">
+    <value>Turniir on täis (kuni {0} meeskonda).</value>
+  </data>
+  <data name="Rule_TournamentMaxTeams" xml:space="preserve">
+    <value>Turniiril võib olla kuni {0} meeskonda.</value>
+  </data>
+  <data name="Rule_TournamentMinTwoTeams" xml:space="preserve">
+    <value>Turniiril peab olema vähemalt 2 meeskonda.</value>
+  </data>
+  <data name="Rule_TournamentOnlyTeams" xml:space="preserve">
+    <value>Turniirile saab registreerida ainult meeskondi, mitte üksikuid mängijaid.</value>
+  </data>
+  <data name="Rule_TournamentStartsLater" xml:space="preserve">
+    <value>Turniir peab algama vähemalt {0} tunni pärast, et meeskondi jõuaks registreerida.</value>
+  </data>
+  <data name="Rule_TrainingMaxPlayers" xml:space="preserve">
+    <value>Treeningul võib olla kuni {0} mängijat.</value>
+  </data>
+  <data name="Rule_TrainingOnlyPlayers" xml:space="preserve">
+    <value>Treeningule saab lisada ainult mängijaid, mitte meeskondi.</value>
+  </data>
+  <data name="Rule_TrainingStarted" xml:space="preserve">
+    <value>Treening on juba alanud, mängijaid lisada enam ei saa.</value>
+  </data>
+  <data name="Tab_Calendar" xml:space="preserve">
+    <value>Kalender</value>
+  </data>
+  <data name="Tab_Events" xml:space="preserve">
+    <value>Üritused</value>
+  </data>
+  <data name="Tab_Players" xml:space="preserve">
+    <value>Mängijad</value>
+  </data>
+  <data name="Tab_Teams" xml:space="preserve">
+    <value>Meeskonnad</value>
+  </data>
+  <data name="Teams_FreePlayersHint" xml:space="preserve">
+    <value>Nimekirjas on mängijad, kellel veel meeskonda pole.</value>
+  </data>
+  <data name="Teams_Info" xml:space="preserve">
+    <value>Mängijaid: {0} (terveid {1}), naisi: {2}. </value>
+  </data>
+  <data name="Teams_MeetsRequirements" xml:space="preserve">
+    <value>Meeskond vastab turniiri nõuetele.</value>
+  </data>
+  <data name="Teams_NewTeam" xml:space="preserve">
+    <value>Uus meeskond</value>
+  </data>
+  <data name="Teams_Requirements" xml:space="preserve">
+    <value>Turniiriks on vaja vähemalt {0} tervet mängijat, neist {1} naist.</value>
+  </data>
+  <data name="Teams_Roster" xml:space="preserve">
+    <value>Koosseis</value>
+  </data>
+  <data name="Teams_SelectHint" xml:space="preserve">
+    <value>Vali vasakult meeskond, et näha selle koosseisu.</value>
+  </data>
+  <data name="Title_Confirm" xml:space="preserve">
+    <value>Kinnitus</value>
+  </data>
+  <data name="Title_Error" xml:space="preserve">
+    <value>Viga</value>
+  </data>
+</root>

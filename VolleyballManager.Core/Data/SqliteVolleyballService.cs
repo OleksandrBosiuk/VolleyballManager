@@ -1,3 +1,4 @@
+using VolleyballManager.Core.Resources;
 using Microsoft.EntityFrameworkCore;
 using VolleyballManager.Core.Models;
 using VolleyballManager.Core.Rules;
@@ -45,7 +46,10 @@ public class SqliteVolleyballService : IVolleyballService
 
         if (db.Database.EnsureCreated())
         {
+            // PRAGMA cannot take SQL parameters; SchemaVersion is a constant from the code, not user input.
+#pragma warning disable EF1003
             db.Database.ExecuteSqlRaw("PRAGMA user_version = " + SchemaVersion);
+#pragma warning restore EF1003
         }
 
         if (!db.Teams.Any() && !db.Players.Any() && !db.Events.Any())
@@ -91,7 +95,7 @@ public class SqliteVolleyballService : IVolleyballService
         using var db = Open();
         db.Players.Add(new Player { Name = name.Trim(), Gender = gender, Status = status });
         db.SaveChanges();
-        return RuleResult.Ok($"Player \"{name.Trim()}\" added.");
+        return RuleResult.Ok(string.Format(Strings.Msg_PlayerAdded, name.Trim()));
     }
 
     public RuleResult UpdatePlayer(int playerId, string name, Gender gender, PlayerStatus status)
@@ -101,7 +105,7 @@ public class SqliteVolleyballService : IVolleyballService
 
         using var db = Open();
         var player = db.Players.Find(playerId);
-        if (player == null) return RuleResult.Fail("Player not found.");
+        if (player == null) return RuleResult.Fail(Strings.Error_PlayerNotFound);
 
         player.Name = name.Trim();
         player.Gender = gender;
@@ -112,24 +116,24 @@ public class SqliteVolleyballService : IVolleyballService
         if (status == PlayerStatus.Injured)
         {
             int removed = RemoveFromFutureTrainings(db, playerId);
-            if (removed > 0) extra = $" Removed from {removed} upcoming training(s).";
+            if (removed > 0) extra = string.Format(Strings.Msg_RemovedFromTrainings, removed);
         }
 
         db.SaveChanges();
-        return RuleResult.Ok($"Player \"{player.Name}\" saved.{extra}");
+        return RuleResult.Ok(string.Format(Strings.Msg_PlayerSaved, player.Name, extra));
     }
 
     public RuleResult DeletePlayer(int playerId)
     {
         using var db = Open();
         var player = db.Players.Find(playerId);
-        if (player == null) return RuleResult.Fail("Player not found.");
+        if (player == null) return RuleResult.Fail(Strings.Error_PlayerNotFound);
 
         RemoveFromFutureTrainings(db, playerId);
         db.Attendances.RemoveRange(db.Attendances.Where(a => a.PlayerId == playerId).ToList());
         db.Players.Remove(player);
         db.SaveChanges();
-        return RuleResult.Ok($"Player \"{player.Name}\" deleted.");
+        return RuleResult.Ok(string.Format(Strings.Msg_PlayerDeleted, player.Name));
     }
 
     // ================= Teams =================
@@ -164,14 +168,14 @@ public class SqliteVolleyballService : IVolleyballService
 
         db.Teams.Add(new Team { Name = name.Trim() });
         db.SaveChanges();
-        return RuleResult.Ok($"Team \"{name.Trim()}\" created.");
+        return RuleResult.Ok(string.Format(Strings.Msg_TeamCreated, name.Trim()));
     }
 
     public RuleResult DeleteTeam(int teamId)
     {
         using var db = Open();
         var team = db.Teams.Find(teamId);
-        if (team == null) return RuleResult.Fail("Team not found.");
+        if (team == null) return RuleResult.Fail(Strings.Error_TeamNotFound);
 
         var eventIds = db.Registrations.Where(r => r.TeamId == teamId).Select(r => r.EventId).ToList();
         var registeredEvents = db.Events.ToList().Where(e => eventIds.Contains(e.Id));
@@ -188,7 +192,7 @@ public class SqliteVolleyballService : IVolleyballService
         db.Registrations.RemoveRange(db.Registrations.Where(r => r.TeamId == teamId).ToList());
         db.Teams.Remove(team);
         db.SaveChanges();
-        return RuleResult.Ok($"Team \"{team.Name}\" deleted.");
+        return RuleResult.Ok(string.Format(Strings.Msg_TeamDeleted, team.Name));
     }
 
     public List<PlayerRow> GetTeamPlayers(int teamId)
@@ -216,7 +220,7 @@ public class SqliteVolleyballService : IVolleyballService
         using var db = Open();
         var team = db.Teams.Find(teamId);
         var player = db.Players.Find(playerId);
-        if (team == null || player == null) return RuleResult.Fail("Select a team and a player.");
+        if (team == null || player == null) return RuleResult.Fail(Strings.Error_SelectTeamAndPlayer);
 
         var taken = db.Players
             .Where(p => p.TeamId == teamId && p.JerseyNumber != null)
@@ -229,19 +233,19 @@ public class SqliteVolleyballService : IVolleyballService
         player.TeamId = teamId;
         player.JerseyNumber = jerseyNumber;
         db.SaveChanges();
-        return RuleResult.Ok($"{player.Name} (no. {jerseyNumber}) added to team \"{team.Name}\".");
+        return RuleResult.Ok(string.Format(Strings.Msg_AddedToTeam, player.Name, jerseyNumber, team.Name));
     }
 
     public RuleResult RemovePlayerFromTeam(int playerId)
     {
         using var db = Open();
         var player = db.Players.Find(playerId);
-        if (player == null) return RuleResult.Fail("Player not found.");
+        if (player == null) return RuleResult.Fail(Strings.Error_PlayerNotFound);
 
         player.TeamId = null;
         player.JerseyNumber = null;
         db.SaveChanges();
-        return RuleResult.Ok($"{player.Name} removed from the team.");
+        return RuleResult.Ok(string.Format(Strings.Msg_RemovedFromTeam, player.Name));
     }
 
     // ================= Events =================
@@ -288,20 +292,20 @@ public class SqliteVolleyballService : IVolleyballService
             MaxParticipants = max
         });
         db.SaveChanges();
-        return RuleResult.Ok($"Event \"{title.Trim()}\" created.");
+        return RuleResult.Ok(string.Format(Strings.Msg_EventCreated, title.Trim()));
     }
 
     public RuleResult DeleteEvent(int eventId)
     {
         using var db = Open();
         var ev = db.Events.Find(eventId);
-        if (ev == null) return RuleResult.Fail("Event not found.");
+        if (ev == null) return RuleResult.Fail(Strings.Error_EventNotFound);
 
         db.Attendances.RemoveRange(db.Attendances.Where(a => a.EventId == eventId).ToList());
         db.Registrations.RemoveRange(db.Registrations.Where(r => r.EventId == eventId).ToList());
         db.Events.Remove(ev);
         db.SaveChanges();
-        return RuleResult.Ok($"Event \"{ev.Title}\" deleted.");
+        return RuleResult.Ok(string.Format(Strings.Msg_EventDeleted, ev.Title));
     }
 
     // ================= Trainings =================
@@ -330,7 +334,7 @@ public class SqliteVolleyballService : IVolleyballService
         using var db = Open();
         var ev = db.Events.Find(eventId);
         var player = db.Players.Find(playerId);
-        if (ev == null || player == null) return RuleResult.Fail("Select a training and a player.");
+        if (ev == null || player == null) return RuleResult.Fail(Strings.Error_SelectTrainingAndPlayer);
 
         var existing = db.Attendances.Where(a => a.EventId == eventId).ToList();
         var check = VolleyRules.CanAddPlayerToTraining(player, ev, existing, _now());
@@ -347,15 +351,15 @@ public class SqliteVolleyballService : IVolleyballService
 
         db.SaveChanges();
         return state == AttendanceState.Going
-            ? RuleResult.Ok($"{player.Name} added to the training.")
-            : RuleResult.Ok($"The training is full, {player.Name} was added to the waitlist.");
+            ? RuleResult.Ok(string.Format(Strings.Msg_AddedToTraining, player.Name))
+            : RuleResult.Ok(string.Format(Strings.Msg_AddedToWaitlist, player.Name));
     }
 
     public RuleResult RemoveFromTraining(int attendanceId)
     {
         using var db = Open();
         var attendance = db.Attendances.Find(attendanceId);
-        if (attendance == null) return RuleResult.Fail("Registration not found.");
+        if (attendance == null) return RuleResult.Fail(Strings.Error_RegistrationNotFound);
 
         var ev = db.Events.Find(attendance.EventId)!;
         db.Attendances.Remove(attendance);
@@ -363,7 +367,7 @@ public class SqliteVolleyballService : IVolleyballService
         var remaining = db.Attendances
             .Where(a => a.EventId == attendance.EventId && a.Id != attendanceId)
             .ToList();
-        string message = "Player removed from the training.";
+        string message = Strings.Msg_PlayerRemovedFromTraining;
 
         // A place was freed: the first player on the waitlist moves up automatically.
         var next = VolleyRules.FindNextFromWaitlist(remaining, ev.MaxParticipants);
@@ -371,7 +375,7 @@ public class SqliteVolleyballService : IVolleyballService
         {
             next.State = AttendanceState.Going;
             var promoted = db.Players.Find(next.PlayerId);
-            message += $" {promoted?.Name} moved up from the waitlist.";
+            message += string.Format(Strings.Msg_MovedUpFromWaitlist, promoted?.Name);
         }
 
         db.SaveChanges();
@@ -430,7 +434,7 @@ public class SqliteVolleyballService : IVolleyballService
         using var db = Open();
         var ev = db.Events.Find(eventId);
         var team = db.Teams.Find(teamId);
-        if (ev == null || team == null) return RuleResult.Fail("Select a tournament and a team.");
+        if (ev == null || team == null) return RuleResult.Fail(Strings.Error_SelectTournamentAndTeam);
 
         var players = db.Players.Where(p => p.TeamId == teamId).ToList();
         var existing = db.Registrations.Where(r => r.EventId == eventId).ToList();
@@ -439,18 +443,18 @@ public class SqliteVolleyballService : IVolleyballService
 
         db.Registrations.Add(new Registration { EventId = eventId, TeamId = teamId, RegisteredAt = _now() });
         db.SaveChanges();
-        return RuleResult.Ok($"Team \"{team.Name}\" registered.");
+        return RuleResult.Ok(string.Format(Strings.Msg_TeamRegistered, team.Name));
     }
 
     public RuleResult UnregisterTeam(int registrationId)
     {
         using var db = Open();
         var registration = db.Registrations.Find(registrationId);
-        if (registration == null) return RuleResult.Fail("Registration not found.");
+        if (registration == null) return RuleResult.Fail(Strings.Error_RegistrationNotFound);
 
         db.Registrations.Remove(registration);
         db.SaveChanges();
-        return RuleResult.Ok("Team removed from the tournament.");
+        return RuleResult.Ok(Strings.Msg_TeamRemovedFromTournament);
     }
 
     // ================= Helpers =================

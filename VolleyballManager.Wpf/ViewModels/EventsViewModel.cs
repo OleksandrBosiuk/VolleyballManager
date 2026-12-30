@@ -1,3 +1,4 @@
+using VolleyballManager.Core.Resources;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using VolleyballManager.Core.Models;
@@ -82,8 +83,8 @@ public class EventsViewModel : ViewModelBase
     }
 
     public string MinMaxLabel => NewType == EventType.Training
-        ? "Players (min / max places)"
-        : "Teams (min / max)";
+        ? Strings.Label_PlayersMinMax
+        : Strings.Label_TeamsMinMax;
 
     public string NewTitle { get => _newTitle; set => SetProperty(ref _newTitle, value); }
     public DateTime? NewDate { get => _newDate; set => SetProperty(ref _newDate, value); }
@@ -112,8 +113,8 @@ public class EventsViewModel : ViewModelBase
     public bool IsTournamentSelected => SelectedEvent?.Type == EventType.Tournament;
 
     public string DetailsTitle => SelectedEvent == null
-        ? "Select an event to see its participants."
-        : $"{Texts.For(SelectedEvent.Type)}: {SelectedEvent.Title}, {SelectedEvent.TimeText}, {SelectedEvent.Location}";
+        ? Strings.Events_SelectHint
+        : string.Format(Strings.Events_DetailsTitle, Texts.For(SelectedEvent.Type), SelectedEvent.Title, SelectedEvent.TimeText, SelectedEvent.Location);
 
     /// <summary>Training summary: how many are going, how many are waiting, and whether there are enough players.</summary>
     public string TrainingSummary
@@ -126,10 +127,10 @@ public class EventsViewModel : ViewModelBase
             int waiting = Attendances.Count(a => a.State == AttendanceState.Waitlist);
             int missing = SelectedEvent.MinParticipants - going;
 
-            string text = $"Going {going} / {SelectedEvent.MaxParticipants}, waiting {waiting}. ";
+            string text = string.Format(Strings.Events_TrainingCounts, going, SelectedEvent.MaxParticipants, waiting);
             return text + (missing > 0
-                ? $"{missing} more player(s) needed for the training to take place (minimum {SelectedEvent.MinParticipants})."
-                : "The training will take place.");
+                ? string.Format(Strings.Events_PlayersMissing, missing, SelectedEvent.MinParticipants)
+                : Strings.Events_TrainingTakesPlace);
         }
     }
 
@@ -139,9 +140,8 @@ public class EventsViewModel : ViewModelBase
         {
             if (!IsTournamentSelected || SelectedEvent == null) return string.Empty;
 
-            return $"Registered {Registrations.Count} / {SelectedEvent.MaxParticipants} teams " +
-                   $"(at least {SelectedEvent.MinParticipants} needed). " +
-                   $"Registration closes {VolleyRules.RegistrationClosesAt(ToEvent(SelectedEvent)):dd.MM.yyyy HH:mm}.";
+            return string.Format(Strings.Events_TournamentSummary, Registrations.Count, SelectedEvent.MaxParticipants,
+                SelectedEvent.MinParticipants, VolleyRules.RegistrationClosesAt(ToEvent(SelectedEvent)));
         }
     }
 
@@ -241,25 +241,25 @@ public class EventsViewModel : ViewModelBase
     {
         if (NewDate == null)
         {
-            ShowError("Select a date.");
+            ShowError(Strings.Error_SelectDate);
             return;
         }
 
         if (!TimeSpan.TryParseExact(NewTime.Trim(), @"h\:mm", CultureInfo.InvariantCulture, out var time) || time.TotalHours >= 24)
         {
-            ShowError("The time must be in HH:mm format, for example 18:30.");
+            ShowError(Strings.Error_TimeFormat);
             return;
         }
 
         if (!int.TryParse(NewDuration, out int duration))
         {
-            ShowError("The duration must be a whole number of minutes, for example 90.");
+            ShowError(Strings.Error_DurationNumber);
             return;
         }
 
         if (!int.TryParse(NewMin, out int min) || !int.TryParse(NewMax, out int max))
         {
-            ShowError("Min and max must be whole numbers.");
+            ShowError(Strings.Error_MinMaxNumbers);
             return;
         }
 
@@ -279,11 +279,11 @@ public class EventsViewModel : ViewModelBase
     {
         if (SelectedEvent == null)
         {
-            ShowError("Select the event to delete.");
+            ShowError(Strings.Error_SelectEventToDelete);
             return;
         }
 
-        if (!Dialogs.Confirm($"Delete the event \"{SelectedEvent.Title}\" with all its registrations and results?")) return;
+        if (!Dialogs.Confirm(string.Format(Strings.Confirm_DeleteEvent, SelectedEvent.Title))) return;
 
         if (Show(Service.DeleteEvent(SelectedEvent.Id)))
         {
@@ -298,7 +298,7 @@ public class EventsViewModel : ViewModelBase
     {
         if (SelectedEvent == null || SelectedAvailablePlayer == null)
         {
-            ShowError("Select a player to add to the training.");
+            ShowError(Strings.Error_SelectPlayerForTraining);
             return;
         }
 
@@ -309,7 +309,7 @@ public class EventsViewModel : ViewModelBase
     {
         if (SelectedAttendance == null)
         {
-            ShowError("Select the player to remove from the training.");
+            ShowError(Strings.Error_SelectPlayerToRemoveFromTraining);
             return;
         }
 
@@ -320,7 +320,7 @@ public class EventsViewModel : ViewModelBase
     {
         if (SelectedEvent == null || SelectedAvailableTeam == null)
         {
-            ShowError("Select a team to register.");
+            ShowError(Strings.Error_SelectTeamToRegister);
             return;
         }
 
@@ -331,7 +331,7 @@ public class EventsViewModel : ViewModelBase
     {
         if (SelectedRegistration == null)
         {
-            ShowError("Select the team to remove.");
+            ShowError(Strings.Error_SelectTeamToRemove);
             return;
         }
 
