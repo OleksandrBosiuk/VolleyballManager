@@ -1,3 +1,4 @@
+using VolleyballManager.Core.Resources;
 using VolleyballManager.Core.Models;
 
 namespace VolleyballManager.Core.Rules;
@@ -25,9 +26,9 @@ public static class VolleyRules
     public static RuleResult ValidatePlayer(string name)
     {
         var result = new RuleResult();
-        result.AddErrorIf(string.IsNullOrWhiteSpace(name), "Enter the player's name.");
+        result.AddErrorIf(string.IsNullOrWhiteSpace(name), Strings.Rule_EnterPlayerName);
         result.AddErrorIf(name != null && name.Trim().Length > MaxNameLength,
-            $"The name is too long (max {MaxNameLength} characters).");
+            string.Format(Strings.Rule_NameTooLong, MaxNameLength));
         return result;
     }
 
@@ -38,15 +39,15 @@ public static class VolleyRules
         var result = new RuleResult();
         if (string.IsNullOrWhiteSpace(name))
         {
-            result.Errors.Add("Enter the team name.");
+            result.Errors.Add(Strings.Rule_EnterTeamName);
             return result;
         }
 
         string trimmed = name.Trim();
         result.AddErrorIf(trimmed.Length > MaxNameLength,
-            $"The name is too long (max {MaxNameLength} characters).");
+            string.Format(Strings.Rule_NameTooLong, MaxNameLength));
         result.AddErrorIf(existingNames.Any(n => string.Equals(n.Trim(), trimmed, StringComparison.OrdinalIgnoreCase)),
-            "A team with this name already exists.");
+            Strings.Rule_TeamNameExists);
         return result;
     }
 
@@ -54,11 +55,11 @@ public static class VolleyRules
     {
         var result = new RuleResult();
         result.AddErrorIf(player.TeamId != null,
-            "The player is already in another team. Remove them from it first.");
+            Strings.Rule_PlayerInOtherTeam);
         result.AddErrorIf(jerseyNumber < MinJerseyNumber || jerseyNumber > MaxJerseyNumber,
-            $"The jersey number must be between {MinJerseyNumber} and {MaxJerseyNumber}.");
+            string.Format(Strings.Rule_JerseyRange, MinJerseyNumber, MaxJerseyNumber));
         result.AddErrorIf(takenNumbers.Contains(jerseyNumber),
-            $"Number {jerseyNumber} is already taken in this team.");
+            string.Format(Strings.Rule_JerseyTaken, jerseyNumber));
         return result;
     }
 
@@ -68,7 +69,7 @@ public static class VolleyRules
         var future = registeredEvents.FirstOrDefault(e => e.StartsAt > now);
         return future == null
             ? RuleResult.Ok()
-            : RuleResult.Fail($"The team is registered for the upcoming tournament \"{future.Title}\". Remove the registration before deleting.");
+            : RuleResult.Fail(string.Format(Strings.Rule_TeamInUpcomingTournament, future.Title));
     }
 
     // ---------- Events ----------
@@ -77,26 +78,26 @@ public static class VolleyRules
         DateTime startsAt, int durationMinutes, int min, int max, DateTime now)
     {
         var result = new RuleResult();
-        result.AddErrorIf(string.IsNullOrWhiteSpace(title), "Enter the event title.");
-        result.AddErrorIf(string.IsNullOrWhiteSpace(location), "Enter the location.");
-        result.AddErrorIf(startsAt <= now, "The event must be in the future.");
+        result.AddErrorIf(string.IsNullOrWhiteSpace(title), Strings.Rule_EnterEventTitle);
+        result.AddErrorIf(string.IsNullOrWhiteSpace(location), Strings.Rule_EnterLocation);
+        result.AddErrorIf(startsAt <= now, Strings.Rule_EventInFuture);
         result.AddErrorIf(durationMinutes < MinDurationMinutes || durationMinutes > MaxDurationMinutes,
-            $"The duration must be between {MinDurationMinutes} minutes and {MaxDurationMinutes / 60} hours.");
+            string.Format(Strings.Rule_DurationRange, MinDurationMinutes, MaxDurationMinutes / 60));
         result.AddErrorIf(startsAt.AddMinutes(durationMinutes) > startsAt.Date.AddDays(1),
-            "The event must end on the same day it starts.");
-        result.AddErrorIf(min < 1, "The minimum must be at least 1.");
-        result.AddErrorIf(max < min, "The maximum cannot be less than the minimum.");
+            Strings.Rule_EventSameDay);
+        result.AddErrorIf(min < 1, Strings.Rule_MinAtLeastOne);
+        result.AddErrorIf(max < min, Strings.Rule_MaxLessThanMin);
 
         if (type == EventType.Tournament)
         {
-            result.AddErrorIf(min < 2, "A tournament needs at least 2 teams.");
-            result.AddErrorIf(max > MaxTournamentTeams, $"A tournament can have at most {MaxTournamentTeams} teams.");
+            result.AddErrorIf(min < 2, Strings.Rule_TournamentMinTwoTeams);
+            result.AddErrorIf(max > MaxTournamentTeams, string.Format(Strings.Rule_TournamentMaxTeams, MaxTournamentTeams));
             result.AddErrorIf(startsAt > now && startsAt < now.AddHours(TournamentRegistrationClosesHoursBefore),
-                $"A tournament must start at least {TournamentRegistrationClosesHoursBefore} hours from now, so there is time to register teams.");
+                string.Format(Strings.Rule_TournamentStartsLater, TournamentRegistrationClosesHoursBefore));
         }
         else
         {
-            result.AddErrorIf(max > MaxTrainingPlayers, $"A training can have at most {MaxTrainingPlayers} players.");
+            result.AddErrorIf(max > MaxTrainingPlayers, string.Format(Strings.Rule_TrainingMaxPlayers, MaxTrainingPlayers));
         }
 
         return result;
@@ -116,13 +117,13 @@ public static class VolleyRules
         var result = new RuleResult();
         if (ev.Type != EventType.Training)
         {
-            result.Errors.Add("Only teams can be registered for a tournament, not individual players.");
+            result.Errors.Add(Strings.Rule_TournamentOnlyTeams);
             return result;
         }
 
-        result.AddErrorIf(now >= RegistrationClosesAt(ev), "The training has already started, players can no longer be added.");
-        result.AddErrorIf(player.Status == PlayerStatus.Injured, "An injured player cannot be added to a training.");
-        result.AddErrorIf(existing.Any(a => a.PlayerId == player.Id), "The player is already on this training.");
+        result.AddErrorIf(now >= RegistrationClosesAt(ev), Strings.Rule_TrainingStarted);
+        result.AddErrorIf(player.Status == PlayerStatus.Injured, Strings.Rule_InjuredCannotTrain);
+        result.AddErrorIf(existing.Any(a => a.PlayerId == player.Id), Strings.Rule_PlayerAlreadyOnTraining);
         return result;
     }
 
@@ -156,24 +157,24 @@ public static class VolleyRules
         var result = new RuleResult();
         if (ev.Type != EventType.Tournament)
         {
-            result.Errors.Add("Only players can be added to a training, not teams.");
+            result.Errors.Add(Strings.Rule_TrainingOnlyPlayers);
             return result;
         }
 
         var registrations = existing.ToList();
         DateTime closesAt = RegistrationClosesAt(ev);
-        result.AddErrorIf(now >= closesAt, $"Registration closed on {closesAt:dd.MM.yyyy HH:mm}.");
-        result.AddErrorIf(registrations.Any(r => r.TeamId == team.Id), "The team is already registered.");
+        result.AddErrorIf(now >= closesAt, string.Format(Strings.Rule_RegistrationClosed, closesAt));
+        result.AddErrorIf(registrations.Any(r => r.TeamId == team.Id), Strings.Rule_TeamAlreadyRegistered);
         result.AddErrorIf(registrations.Count >= ev.MaxParticipants,
-            $"The tournament is full (max {ev.MaxParticipants} teams).");
+            string.Format(Strings.Rule_TournamentFull, ev.MaxParticipants));
 
         // Injured players do not count.
         var healthy = teamPlayers.Where(p => p.Status == PlayerStatus.Active).ToList();
         int women = healthy.Count(p => p.Gender == Gender.Female);
         result.AddErrorIf(healthy.Count < MinPlayersForTournament,
-            $"The team needs at least {MinPlayersForTournament} healthy players (currently {healthy.Count}).");
+            string.Format(Strings.Rule_TeamMinHealthy, MinPlayersForTournament, healthy.Count));
         result.AddErrorIf(women < MinWomenForTournament,
-            $"The team needs at least {MinWomenForTournament} healthy female players (currently {women}).");
+            string.Format(Strings.Rule_TeamMinWomen, MinWomenForTournament, women));
         return result;
     }
 }

@@ -1,3 +1,4 @@
+using VolleyballManager.Core.Resources;
 using System.Collections.ObjectModel;
 using VolleyballManager.Core.Models;
 using VolleyballManager.Core.Services;
@@ -66,7 +67,7 @@ public class PlayersViewModel : ViewModelBase
     }
 
     public bool IsEditing => SelectedPlayer != null;
-    public string FormTitle => IsEditing ? "Edit player" : "New player";
+    public string FormTitle => IsEditing ? Strings.Players_EditTitle : Strings.Players_NewTitle;
 
     public string Name
     {
@@ -87,8 +88,8 @@ public class PlayersViewModel : ViewModelBase
     }
 
     public string Summary =>
-        $"Total {_allPlayers.Count} players, women {_allPlayers.Count(p => p.Gender == Gender.Female)}, " +
-        $"injured {_allPlayers.Count(p => p.Status == PlayerStatus.Injured)}";
+        string.Format(Strings.Players_Summary, _allPlayers.Count,
+            _allPlayers.Count(p => p.Gender == Gender.Female), _allPlayers.Count(p => p.Status == PlayerStatus.Injured));
 
     public override void Refresh()
     {
@@ -131,7 +132,7 @@ public class PlayersViewModel : ViewModelBase
     {
         if (SelectedPlayer == null)
         {
-            ShowError("Select the player to edit in the table.");
+            ShowError(Strings.Error_SelectPlayerToEdit);
             return;
         }
 
@@ -147,11 +148,11 @@ public class PlayersViewModel : ViewModelBase
     {
         if (SelectedPlayer == null)
         {
-            ShowError("Select the player to delete in the table.");
+            ShowError(Strings.Error_SelectPlayerToDelete);
             return;
         }
 
-        if (!Dialogs.Confirm($"Delete the player \"{SelectedPlayer.Name}\"?")) return;
+        if (!Dialogs.Confirm(string.Format(Strings.Confirm_DeletePlayer, SelectedPlayer.Name))) return;
 
         if (Show(Service.DeletePlayer(SelectedPlayer.Id)))
         {

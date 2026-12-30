@@ -1,3 +1,4 @@
+using VolleyballManager.Core.Resources;
 using System.Collections.ObjectModel;
 using VolleyballManager.Core.Models;
 using VolleyballManager.Core.Services;
@@ -71,7 +72,7 @@ public class CalendarViewModel : ViewModelBase
     }
 
     public string WeekTitle =>
-        $"Week {CalendarLayout.WeekNumber(WeekStart)} · {WeekStart:dd.MM.yyyy} – {WeekStart.AddDays(6):dd.MM.yyyy}";
+        string.Format(Strings.Calendar_WeekTitle, CalendarLayout.WeekNumber(WeekStart), WeekStart, WeekStart.AddDays(6));
 
     public string WeekSummary
     {
@@ -80,8 +81,8 @@ public class CalendarViewModel : ViewModelBase
             int trainings = Days.Sum(d => d.Blocks.Count(b => b.Type == EventType.Training));
             int tournaments = Days.Sum(d => d.Blocks.Count(b => b.Type == EventType.Tournament));
             return trainings + tournaments == 0
-                ? "No events this week."
-                : $"This week: {trainings} training(s), {tournaments} tournament(s).";
+                ? Strings.Calendar_NoEvents
+                : string.Format(Strings.Calendar_WeekSummary, trainings, tournaments);
         }
     }
 
@@ -161,7 +162,7 @@ public class CalendarDayViewModel
 
     public DateTime Date { get; }
     public bool IsToday { get; }
-    public string DayName => Date.ToString("dddd", System.Globalization.CultureInfo.InvariantCulture);
+    public string DayName => Date.ToString("dddd", Strings.Culture ?? System.Globalization.CultureInfo.CurrentUICulture);
     public string DateText => Date.ToString("dd.MM");
     public ObservableCollection<CalendarBlockViewModel> Blocks { get; } = new();
 
@@ -197,8 +198,8 @@ public class CalendarBlockViewModel
         Location = ev.Location;
         TimeText = $"{ev.StartsAt:HH:mm}–{ev.EndsAt:HH:mm}";
         ParticipantsText = ev.Type == EventType.Training
-            ? $"{ev.ParticipantCount} / {ev.MaxParticipants} players"
-            : $"{ev.ParticipantCount} / {ev.MaxParticipants} teams";
+            ? string.Format(Strings.Calendar_PlayersCount, ev.ParticipantCount, ev.MaxParticipants)
+            : string.Format(Strings.Calendar_TeamsCount, ev.ParticipantCount, ev.MaxParticipants);
         IsFull = ev.IsFull;
         IsPast = ev.EndsAt < now;
 
@@ -208,7 +209,7 @@ public class CalendarBlockViewModel
         LeftFraction = (double)block.Column / block.ColumnCount;
         WidthFraction = 1.0 / block.ColumnCount;
 
-        ToolTip = $"{Title}\n{ev.TimeText}\n{Location}\n{ParticipantsText}" + (IsFull ? " (full)" : string.Empty);
+        ToolTip = $"{Title}\n{ev.TimeText}\n{Location}\n{ParticipantsText}" + (IsFull ? Strings.Calendar_FullSuffix : string.Empty);
     }
 
     public int EventId { get; }

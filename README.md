@@ -64,6 +64,17 @@ Treeningul tähendab Min/Max mängijate arvu (Max = kohti saalis), turniiril mee
 9. Meeskonda ei saa kustutada, kui see on registreeritud tulevasele turniirile.
 10. Ürituse kestus on 15 minutist 12 tunnini ja üritus peab lõppema samal päeval, kui see algab.
 
+## Keeled ja tekstid
+
+Kõik kasutajale näidatavad tekstid (nupud, pealkirjad, veateated) on failides
+`VolleyballManager.Core/Resources/Strings.resx` (inglise keel) ja `Strings.et.resx` (eesti keel).
+Koodis on ainult võtmed, näiteks `Strings.Button_AddPlayer` või XAML-is `{x:Static res:Strings.Tab_Players}`.
+
+Keele saab valida akna päises (English / Eesti); valik jäetakse meelde
+(`%LocalAppData%\VolleyballManager\language.txt`).
+Uue keele lisamiseks kopeeri `Strings.resx` nimega `Strings.<kood>.resx` (nt `Strings.ru.resx`),
+tõlgi väärtused ja lisa keel loendisse `LanguageSettings.Available`.
+
 ## Projekti struktuur
 
 ```
@@ -92,6 +103,7 @@ Tühja andmebaasiga alustamiseks sulge rakendus ja kustuta see fail.
 - [x] Turniirid: meeskondade registreerimine reeglitega
 - [x] Uus kujundus (MVVM, eraldi vaated, stiilid)
 - [x] Kalender: ürituste nädalavaade
+- [x] Tekstid ressursifailis, inglise ja eesti keel
 - [ ] Turniiri mängukava, tulemused ja turniiritabel
 - [x] Kohalik SQLite andmebaas (Entity Framework Core)
 - [ ] Testid reeglitele
