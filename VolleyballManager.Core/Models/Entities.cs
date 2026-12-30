@@ -28,6 +28,10 @@ public class VolleyEvent
     public EventType Type { get; set; }
     public string Title { get; set; } = string.Empty;
     public DateTime StartsAt { get; set; }
+
+    /// <summary>How long the event lasts, in minutes (shown as a block in the calendar).</summary>
+    public int DurationMinutes { get; set; } = 90;
+
     public string Location { get; set; } = string.Empty;
 
     /// <summary>Training: minimum players. Tournament: minimum teams.</summary>

@@ -35,6 +35,10 @@
                     </StackPanel>
                 </Grid>
 
+                <TextBlock Text="DURATION (MINUTES)" Style="{StaticResource Label}"/>
+                <TextBox Text="{Binding NewDuration, UpdateSourceTrigger=PropertyChanged}" Width="80"
+                         HorizontalAlignment="Left" ToolTip="For example 90 for a training, 480 for a tournament day"/>
+
                 <TextBlock Text="LOCATION" Style="{StaticResource Label}"/>
                 <TextBox Text="{Binding NewLocation, UpdateSourceTrigger=PropertyChanged}"/>
 
@@ -87,7 +91,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
                             <DataGridTextColumn Header="TITLE" Binding="{Binding Title}" Width="*"/>
-                            <DataGridTextColumn Header="DATE AND TIME" Binding="{Binding StartsAt, StringFormat='dd.MM.yyyy HH:mm'}" Width="130"/>
+                            <DataGridTextColumn Header="DATE AND TIME" Binding="{Binding TimeText}" Width="150"/>
                             <DataGridTextColumn Header="LOCATION" Binding="{Binding Location}" Width="170"/>
                             <DataGridTextColumn Header="PARTICIPANTS" Binding="{Binding ParticipantsText}" Width="100"/>
                         </DataGrid.Columns>

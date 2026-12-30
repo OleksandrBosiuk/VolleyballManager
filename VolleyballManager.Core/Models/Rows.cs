@@ -28,12 +28,18 @@ public class EventRow
     public EventType Type { get; set; }
     public string Title { get; set; } = string.Empty;
     public DateTime StartsAt { get; set; }
+    public int DurationMinutes { get; set; }
     public string Location { get; set; } = string.Empty;
     public int MinParticipants { get; set; }
     public int MaxParticipants { get; set; }
     public int ParticipantCount { get; set; }
 
+    public DateTime EndsAt => StartsAt.AddMinutes(DurationMinutes);
+    public bool IsFull => ParticipantCount >= MaxParticipants;
     public string ParticipantsText => $"{ParticipantCount} / {MaxParticipants}";
+
+    /// <summary>For example "05.01.2027 18:00–19:30".</summary>
+    public string TimeText => $"{StartsAt:dd.MM.yyyy HH:mm}–{EndsAt:HH:mm}";
 }
 
 public class AttendanceRow

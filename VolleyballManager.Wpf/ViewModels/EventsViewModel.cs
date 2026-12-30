@@ -24,6 +24,7 @@ public class EventsViewModel : ViewModelBase
     private string _newLocation = string.Empty;
     private string _newMin = "6";
     private string _newMax = "12";
+    private string _newDuration = "90";
 
     // Training
     private AttendanceRow? _selectedAttendance;
@@ -70,6 +71,7 @@ public class EventsViewModel : ViewModelBase
             // Fill in sensible defaults for the selected type.
             NewMin = value == EventType.Training ? "6" : "3";
             NewMax = value == EventType.Training ? "12" : "8";
+            NewDuration = value == EventType.Training ? "90" : "480";
             if (value == EventType.Tournament && NewDate < DateTime.Today.AddDays(2))
             {
                 NewDate = DateTime.Today.AddDays(7);
@@ -89,6 +91,7 @@ public class EventsViewModel : ViewModelBase
     public string NewLocation { get => _newLocation; set => SetProperty(ref _newLocation, value); }
     public string NewMin { get => _newMin; set => SetProperty(ref _newMin, value); }
     public string NewMax { get => _newMax; set => SetProperty(ref _newMax, value); }
+    public string NewDuration { get => _newDuration; set => SetProperty(ref _newDuration, value); }
 
     // ---------------- Selected event ----------------
 
@@ -110,7 +113,7 @@ public class EventsViewModel : ViewModelBase
 
     public string DetailsTitle => SelectedEvent == null
         ? "Select an event to see its participants."
-        : $"{Texts.For(SelectedEvent.Type)}: {SelectedEvent.Title}, {SelectedEvent.StartsAt:dd.MM.yyyy HH:mm}, {SelectedEvent.Location}";
+        : $"{Texts.For(SelectedEvent.Type)}: {SelectedEvent.Title}, {SelectedEvent.TimeText}, {SelectedEvent.Location}";
 
     /// <summary>Training summary: how many are going, how many are waiting, and whether there are enough players.</summary>
     public string TrainingSummary
@@ -171,6 +174,13 @@ public class EventsViewModel : ViewModelBase
     }
 
     // ---------------- Loading ----------------
+
+    /// <summary>Reloads the list and selects one event (used when an event is opened from the calendar).</summary>
+    public void SelectEvent(int eventId)
+    {
+        Refresh();
+        SelectedEvent = Events.FirstOrDefault(e => e.Id == eventId);
+    }
 
     public override void Refresh()
     {
@@ -241,6 +251,12 @@ public class EventsViewModel : ViewModelBase
             return;
         }
 
+        if (!int.TryParse(NewDuration, out int duration))
+        {
+            ShowError("The duration must be a whole number of minutes, for example 90.");
+            return;
+        }
+
         if (!int.TryParse(NewMin, out int min) || !int.TryParse(NewMax, out int max))
         {
             ShowError("Min and max must be whole numbers.");
@@ -248,7 +264,7 @@ public class EventsViewModel : ViewModelBase
         }
 
         var startsAt = NewDate.Value.Date + time;
-        if (Show(Service.AddEvent(NewType, NewTitle, startsAt, NewLocation, min, max)))
+        if (Show(Service.AddEvent(NewType, NewTitle, startsAt, duration, NewLocation, min, max)))
         {
             string message = StatusMessage;
             NewTitle = string.Empty;
