@@ -5,7 +5,7 @@ namespace VolleyballManager.Core.Services;
 
 /// <summary>
 /// Everything the UI can do with the data.
-/// The implementation is in the Data folder (InMemoryVolleyballService).
+/// The implementation is in the Data folder (SqliteVolleyballService).
 /// Every method that changes something checks the rules first (VolleyRules)
 /// and returns a RuleResult with errors or a success message.
 /// </summary>

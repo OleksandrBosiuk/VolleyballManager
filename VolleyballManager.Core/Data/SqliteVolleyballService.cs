@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using VolleyballManager.Core.Models;
 using VolleyballManager.Core.Rules;
 using VolleyballManager.Core.Services;
@@ -5,26 +6,68 @@ using VolleyballManager.Core.Services;
 namespace VolleyballManager.Core.Data;
 
 /// <summary>
-/// All data operations. Each method that changes something first checks the rules
-/// (VolleyRules) and returns a RuleResult with errors or a success message.
-/// For now the data is kept in memory (InMemoryStore); a later step moves it
-/// to a local SQLite database without changing this logic much.
+/// All data operations, stored in a local SQLite database.
+/// Each method opens the database, checks the rules (VolleyRules),
+/// saves the changes and closes the database again.
+/// There is little data, so tables are read whole (ToList) and
+/// filtering and sorting happen in memory: simpler and easier to follow.
 /// </summary>
-public class InMemoryVolleyballService : IVolleyballService
+public class SqliteVolleyballService : IVolleyballService
 {
-    private readonly InMemoryStore _db = new();
+    /// <summary>
+    /// Version of the database structure. Increase it whenever a table or column changes:
+    /// a database file from an older version is then deleted and created again
+    /// (EnsureCreated does not update an existing file).
+    /// </summary>
+    private const int SchemaVersion = 1;
+
+    private readonly string _dbPath;
     private readonly Func<DateTime> _now;
 
-    public InMemoryVolleyballService(Func<DateTime>? clock = null)
+    public SqliteVolleyballService(string dbPath, Func<DateTime>? clock = null)
     {
+        _dbPath = dbPath;
         _now = clock ?? (() => DateTime.Now);
     }
 
+    private AppDbContext Open() => new(_dbPath);
+
+    /// <summary>Creates the database file on first launch and fills an empty database with demo data.</summary>
     public void Initialize()
     {
-        if (!_db.Teams.Any() && !_db.Players.Any() && !_db.Events.Any())
+        using var db = Open();
+
+        if (ReadSchemaVersion(db) != SchemaVersion)
         {
-            DemoData.Fill(_db, _now());
+            // The file was made by an older version of the app (other tables or columns).
+            db.Database.EnsureDeleted();
+        }
+
+        if (db.Database.EnsureCreated())
+        {
+            db.Database.ExecuteSqlRaw("PRAGMA user_version = " + SchemaVersion);
+        }
+
+        if (!db.Teams.Any() && !db.Players.Any() && !db.Events.Any())
+        {
+            DemoData.Fill(db, _now());
+        }
+    }
+
+    /// <summary>Reads the structure version saved in the database file (0 for a new or old file).</summary>
+    private static int ReadSchemaVersion(AppDbContext db)
+    {
+        var connection = db.Database.GetDbConnection();
+        connection.Open();
+        try
+        {
+            using var command = connection.CreateCommand();
+            command.CommandText = "PRAGMA user_version";
+            return Convert.ToInt32(command.ExecuteScalar());
+        }
+        finally
+        {
+            connection.Close();
         }
     }
 
@@ -32,7 +75,7 @@ public class InMemoryVolleyballService : IVolleyballService
 
     public List<PlayerRow> GetPlayers()
     {
-        var db = _db;
+        using var db = Open();
         var teamNames = db.Teams.ToList().ToDictionary(t => t.Id, t => t.Name);
         return db.Players.ToList()
             .OrderBy(p => p.Name)
@@ -45,8 +88,9 @@ public class InMemoryVolleyballService : IVolleyballService
         var check = VolleyRules.ValidatePlayer(name);
         if (!check.IsValid) return check;
 
-        var db = _db;
+        using var db = Open();
         db.Players.Add(new Player { Name = name.Trim(), Gender = gender, Status = status });
+        db.SaveChanges();
         return RuleResult.Ok($"Player \"{name.Trim()}\" added.");
     }
 
@@ -55,7 +99,7 @@ public class InMemoryVolleyballService : IVolleyballService
         var check = VolleyRules.ValidatePlayer(name);
         if (!check.IsValid) return check;
 
-        var db = _db;
+        using var db = Open();
         var player = db.Players.Find(playerId);
         if (player == null) return RuleResult.Fail("Player not found.");
 
@@ -71,18 +115,20 @@ public class InMemoryVolleyballService : IVolleyballService
             if (removed > 0) extra = $" Removed from {removed} upcoming training(s).";
         }
 
+        db.SaveChanges();
         return RuleResult.Ok($"Player \"{player.Name}\" saved.{extra}");
     }
 
     public RuleResult DeletePlayer(int playerId)
     {
-        var db = _db;
+        using var db = Open();
         var player = db.Players.Find(playerId);
         if (player == null) return RuleResult.Fail("Player not found.");
 
         RemoveFromFutureTrainings(db, playerId);
         db.Attendances.RemoveRange(db.Attendances.Where(a => a.PlayerId == playerId).ToList());
         db.Players.Remove(player);
+        db.SaveChanges();
         return RuleResult.Ok($"Player \"{player.Name}\" deleted.");
     }
 
@@ -90,7 +136,7 @@ public class InMemoryVolleyballService : IVolleyballService
 
     public List<TeamRow> GetTeams()
     {
-        var db = _db;
+        using var db = Open();
         var players = db.Players.ToList();
         return db.Teams.ToList()
             .OrderBy(t => t.Name)
@@ -111,18 +157,19 @@ public class InMemoryVolleyballService : IVolleyballService
 
     public RuleResult AddTeam(string name)
     {
-        var db = _db;
+        using var db = Open();
         var existing = db.Teams.Select(t => t.Name).ToList();
         var check = VolleyRules.ValidateTeamName(name, existing);
         if (!check.IsValid) return check;
 
         db.Teams.Add(new Team { Name = name.Trim() });
+        db.SaveChanges();
         return RuleResult.Ok($"Team \"{name.Trim()}\" created.");
     }
 
     public RuleResult DeleteTeam(int teamId)
     {
-        var db = _db;
+        using var db = Open();
         var team = db.Teams.Find(teamId);
         if (team == null) return RuleResult.Fail("Team not found.");
 
@@ -140,12 +187,13 @@ public class InMemoryVolleyballService : IVolleyballService
 
         db.Registrations.RemoveRange(db.Registrations.Where(r => r.TeamId == teamId).ToList());
         db.Teams.Remove(team);
+        db.SaveChanges();
         return RuleResult.Ok($"Team \"{team.Name}\" deleted.");
     }
 
     public List<PlayerRow> GetTeamPlayers(int teamId)
     {
-        var db = _db;
+        using var db = Open();
         var teamNames = db.Teams.ToList().ToDictionary(t => t.Id, t => t.Name);
         return db.Players.Where(p => p.TeamId == teamId).ToList()
             .OrderBy(p => p.JerseyNumber)
@@ -155,7 +203,7 @@ public class InMemoryVolleyballService : IVolleyballService
 
     public List<PlayerRow> GetPlayersWithoutTeam()
     {
-        var db = _db;
+        using var db = Open();
         var empty = new Dictionary<int, string>();
         return db.Players.Where(p => p.TeamId == null).ToList()
             .OrderBy(p => p.Name)
@@ -165,7 +213,7 @@ public class InMemoryVolleyballService : IVolleyballService
 
     public RuleResult AddPlayerToTeam(int teamId, int playerId, int jerseyNumber)
     {
-        var db = _db;
+        using var db = Open();
         var team = db.Teams.Find(teamId);
         var player = db.Players.Find(playerId);
         if (team == null || player == null) return RuleResult.Fail("Select a team and a player.");
@@ -180,17 +228,19 @@ public class InMemoryVolleyballService : IVolleyballService
 
         player.TeamId = teamId;
         player.JerseyNumber = jerseyNumber;
+        db.SaveChanges();
         return RuleResult.Ok($"{player.Name} (no. {jerseyNumber}) added to team \"{team.Name}\".");
     }
 
     public RuleResult RemovePlayerFromTeam(int playerId)
     {
-        var db = _db;
+        using var db = Open();
         var player = db.Players.Find(playerId);
         if (player == null) return RuleResult.Fail("Player not found.");
 
         player.TeamId = null;
         player.JerseyNumber = null;
+        db.SaveChanges();
         return RuleResult.Ok($"{player.Name} removed from the team.");
     }
 
@@ -198,7 +248,7 @@ public class InMemoryVolleyballService : IVolleyballService
 
     public List<EventRow> GetEvents()
     {
-        var db = _db;
+        using var db = Open();
         var attendances = db.Attendances.ToList();
         var registrations = db.Registrations.ToList();
 
@@ -225,7 +275,7 @@ public class InMemoryVolleyballService : IVolleyballService
         var check = VolleyRules.ValidateEvent(type, title, location, startsAt, min, max, _now());
         if (!check.IsValid) return check;
 
-        var db = _db;
+        using var db = Open();
         db.Events.Add(new VolleyEvent
         {
             Type = type,
@@ -235,18 +285,20 @@ public class InMemoryVolleyballService : IVolleyballService
             MinParticipants = min,
             MaxParticipants = max
         });
+        db.SaveChanges();
         return RuleResult.Ok($"Event \"{title.Trim()}\" created.");
     }
 
     public RuleResult DeleteEvent(int eventId)
     {
-        var db = _db;
+        using var db = Open();
         var ev = db.Events.Find(eventId);
         if (ev == null) return RuleResult.Fail("Event not found.");
 
         db.Attendances.RemoveRange(db.Attendances.Where(a => a.EventId == eventId).ToList());
         db.Registrations.RemoveRange(db.Registrations.Where(r => r.EventId == eventId).ToList());
         db.Events.Remove(ev);
+        db.SaveChanges();
         return RuleResult.Ok($"Event \"{ev.Title}\" deleted.");
     }
 
@@ -254,7 +306,7 @@ public class InMemoryVolleyballService : IVolleyballService
 
     public List<AttendanceRow> GetAttendances(int eventId)
     {
-        var db = _db;
+        using var db = Open();
         var names = db.Players.ToList().ToDictionary(p => p.Id, p => p.Name);
         return db.Attendances.Where(a => a.EventId == eventId).ToList()
             .OrderBy(a => a.State)          // going first, then waitlist
@@ -273,7 +325,7 @@ public class InMemoryVolleyballService : IVolleyballService
 
     public RuleResult AddPlayerToTraining(int eventId, int playerId)
     {
-        var db = _db;
+        using var db = Open();
         var ev = db.Events.Find(eventId);
         var player = db.Players.Find(playerId);
         if (ev == null || player == null) return RuleResult.Fail("Select a training and a player.");
@@ -291,6 +343,7 @@ public class InMemoryVolleyballService : IVolleyballService
             AddedAt = _now()
         });
 
+        db.SaveChanges();
         return state == AttendanceState.Going
             ? RuleResult.Ok($"{player.Name} added to the training.")
             : RuleResult.Ok($"The training is full, {player.Name} was added to the waitlist.");
@@ -298,7 +351,7 @@ public class InMemoryVolleyballService : IVolleyballService
 
     public RuleResult RemoveFromTraining(int attendanceId)
     {
-        var db = _db;
+        using var db = Open();
         var attendance = db.Attendances.Find(attendanceId);
         if (attendance == null) return RuleResult.Fail("Registration not found.");
 
@@ -319,11 +372,12 @@ public class InMemoryVolleyballService : IVolleyballService
             message += $" {promoted?.Name} moved up from the waitlist.";
         }
 
+        db.SaveChanges();
         return RuleResult.Ok(message);
     }
 
     /// <summary>Removes the player from upcoming trainings and moves the waitlist up. Returns how many trainings were affected.</summary>
-    private int RemoveFromFutureTrainings(InMemoryStore db, int playerId)
+    private int RemoveFromFutureTrainings(AppDbContext db, int playerId)
     {
         DateTime now = _now();
         var futureTrainings = db.Events.ToList()
@@ -351,7 +405,7 @@ public class InMemoryVolleyballService : IVolleyballService
 
     public List<RegistrationRow> GetRegistrations(int eventId)
     {
-        var db = _db;
+        using var db = Open();
         var teams = db.Teams.ToList().ToDictionary(t => t.Id);
         var players = db.Players.ToList();
 
@@ -371,7 +425,7 @@ public class InMemoryVolleyballService : IVolleyballService
 
     public RuleResult RegisterTeam(int eventId, int teamId)
     {
-        var db = _db;
+        using var db = Open();
         var ev = db.Events.Find(eventId);
         var team = db.Teams.Find(teamId);
         if (ev == null || team == null) return RuleResult.Fail("Select a tournament and a team.");
@@ -382,16 +436,18 @@ public class InMemoryVolleyballService : IVolleyballService
         if (!check.IsValid) return check;
 
         db.Registrations.Add(new Registration { EventId = eventId, TeamId = teamId, RegisteredAt = _now() });
+        db.SaveChanges();
         return RuleResult.Ok($"Team \"{team.Name}\" registered.");
     }
 
     public RuleResult UnregisterTeam(int registrationId)
     {
-        var db = _db;
+        using var db = Open();
         var registration = db.Registrations.Find(registrationId);
         if (registration == null) return RuleResult.Fail("Registration not found.");
 
         db.Registrations.Remove(registration);
+        db.SaveChanges();
         return RuleResult.Ok("Team removed from the tournament.");
     }
 

@@ -4,16 +4,19 @@ namespace VolleyballManager.Core.Data;
 
 /// <summary>
 /// Demo data created on first launch, so there is something to show right away.
+/// To start again with an empty database, delete the volleyball.db file
+/// (%LocalAppData%\VolleyballManager\volleyball.db).
 /// </summary>
 internal static class DemoData
 {
-    public static void Fill(InMemoryStore db, DateTime now)
+    public static void Fill(AppDbContext db, DateTime now)
     {
         var tigers = new Team { Name = "Tigers" };
         var eagles = new Team { Name = "Eagles" };
         var sharks = new Team { Name = "Sharks" };
         var wolves = new Team { Name = "Wolves" };
         db.Teams.AddRange(tigers, eagles, sharks, wolves);
+        db.SaveChanges(); // the teams get their Id here
 
         // M = male, F = female
         AddPlayers(db, tigers.Id, "Mart Tamm M", "Kadri Kask F", "Jaan Saar M", "Liis Mägi F", "Andres Pärn M", "Kristjan Lepp M", "Triin Rebane F");
@@ -22,6 +25,7 @@ internal static class DemoData
         // "Wolves" have only one woman, so they cannot be registered for a tournament (rule).
         AddPlayers(db, wolves.Id, "Taavi Must M", "Kaisa Hein F", "Rain Paju M", "Urmas Kõiv M", "Erik Uus M", "Peeter Lill M");
         AddPlayers(db, null, "Laura Sild F", "Mihkel Kangur M", "Grete Allik F");
+        db.SaveChanges();
 
         // One injured player.
         var injured = db.Players.Single(p => p.Name == "Rasmus Org");
@@ -51,6 +55,7 @@ internal static class DemoData
         };
 
         db.Events.AddRange(training, futureTournament);
+        db.SaveChanges();
 
         var trainingPlayers = db.Players.ToList()
             .Where(p => p.Status == PlayerStatus.Active)
@@ -70,9 +75,10 @@ internal static class DemoData
 
         db.Registrations.Add(new Registration { EventId = futureTournament.Id, TeamId = tigers.Id, RegisteredAt = now.AddDays(-2) });
         db.Registrations.Add(new Registration { EventId = futureTournament.Id, TeamId = sharks.Id, RegisteredAt = now.AddDays(-1) });
+        db.SaveChanges();
     }
 
-    private static void AddPlayers(InMemoryStore db, int? teamId, params string[] namesWithGender)
+    private static void AddPlayers(AppDbContext db, int? teamId, params string[] namesWithGender)
     {
         int jersey = 1;
         foreach (string item in namesWithGender)

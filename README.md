@@ -3,8 +3,10 @@
 C# + WPF töölauarakendus võrkpalliklubi **administraatorile** (treenerile või turniiri korraldajale).
 Mängijad ise rakendust ei kasuta — kõik andmed sisestab ja haldab administraator.
 
-> **Projekt on arenduses.** Praegu hoitakse andmeid mälus; kohalik SQLite andmebaas
-> lisatakse järgmistes etappides (vt „Arendusplaan“ allpool).
+Andmed hoitakse kohalikus **SQLite** andmebaasis (Entity Framework Core), nii et kõik muudatused
+säilivad ka pärast rakenduse sulgemist.
+
+> **Projekt on arenduses** — vt „Arendusplaan“ allpool.
 
 ## Kellele ja millist probleemi lahendab
 
@@ -31,7 +33,7 @@ nõuetele vastavad meeskonnad.
   kui mängija treeningult eemaldatakse, tõstetakse esimene ootaja automaatselt osalejaks;
 - **turniir:** administraator registreerib meeskonnad ja vajadusel eemaldab need.
 
-## Andmed (tabelid)
+## Andmed (andmebaasi tabelid)
 
 | Tabel | Väljad |
 |---|---|
@@ -58,7 +60,7 @@ Treeningul tähendab Min/Max mängijate arvu (Max = kohti saalis), turniiril mee
 ## Projekti struktuur
 
 ```
-VolleyballManager.Core   mudelid, reeglid (Rules/VolleyRules.cs) ja andmete hoidmine (Data/) — ei sõltu WPF-ist
+VolleyballManager.Core   mudelid, reeglid (Rules/VolleyRules.cs) ja SQLite andmebaas (Data/AppDbContext.cs, Data/SqliteVolleyballService.cs) — ei sõltu WPF-ist
 VolleyballManager.Wpf    kasutajaliides (MVVM): Views/*.xaml + ViewModels/*.cs
 ```
 
@@ -68,10 +70,12 @@ Vaja on **.NET 10 SDK** ja Windows (Visual Studio või Rider).
 
 1. Ava `VolleyballManager.slnx`.
 2. Määra käivitusprojektiks `VolleyballManager.Wpf`.
-3. Käivita (F5).
+3. Käivita (F5). Esimesel korral laadib NuGet alla paketi `Microsoft.EntityFrameworkCore.Sqlite`.
 
-Käivitamisel täidetakse rakendus demoandmetega (4 meeskonda, 29 mängijat, treening ja turniir).
-Praegu kaovad muudatused rakenduse sulgemisel — see muutub, kui lisandub andmebaas.
+Esimesel käivitamisel luuakse andmebaasifail `%LocalAppData%\VolleyballManager\volleyball.db`
+ja täidetakse see demoandmetega (4 meeskonda, 29 mängijat, treening ja turniir).
+Järgmistel käivitamistel jätkatakse olemasolevate andmetega.
+Tühja andmebaasiga alustamiseks sulge rakendus ja kustuta see fail.
 
 ## Arendusplaan
 
@@ -81,6 +85,6 @@ Praegu kaovad muudatused rakenduse sulgemisel — see muutub, kui lisandub andme
 - [x] Turniirid: meeskondade registreerimine reeglitega
 - [x] Uus kujundus (MVVM, eraldi vaated, stiilid)
 - [ ] Turniiri mängukava, tulemused ja turniiritabel
-- [ ] Kohalik SQLite andmebaas (Entity Framework Core)
+- [x] Kohalik SQLite andmebaas (Entity Framework Core)
 - [ ] Testid reeglitele
 - [ ] Lõpuviimistlus
